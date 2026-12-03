@@ -329,7 +329,6 @@ footer{border-top:0}
     <li><a class="lk" href="#overview">Overview</a></li>
     <li><a class="lk" href="#results">Results</a></li>
     <li><a class="lk" href="#bench">Benchmark</a></li>
-    <li><a class="lk" href="#analysis">Analysis</a></li>
     <li><a class="lk" href="#method">Method</a></li>
     <li><a class="lk" href="#real">Real World</a></li>
     <li><a class="lk" href="#bibtex">BibTeX</a></li>
@@ -449,23 +448,14 @@ footer{border-top:0}
   <figure class="wide figs" style="margin-top:28px"><div class="plate"><img src="assets/tasks.png" alt="The ten CollaParte tasks grouped by joint lifting, handover, division of labor, and support."></div></figure>
 </div></section>
 
-<section id="analysis"><div class="wrap">
-  <h2>Policies depart before the partner's cue</h2>
-  <p class="lede">π0.5 leaves its wait before the partner's cue, at the same time however long the partner pauses.</p>
-  <div class="two figs">
-    <figure><div class="plate"><img src="assets/failure_cases_main.png" alt="Failure types of pi0.5. Rows show rollouts in which the ego departs before the cue or arrives late, with the failure frame outlined in red."></div></figure>
-    <figure><div class="plate"><img src="assets/departure.png" alt="Departure timing. The pause-follow ratio is 0.11 for pi0.5 and 0.69 for Fermata-hold. In Handover Mic, pi0.5 opens its gripper 0.6 seconds after the pause starts for every pause length."></div></figure>
-  </div>
-</div></section>
-
-<section id="method" class="tint"><div class="wrap">
+<section id="method"><div class="wrap">
   <h2><span class="fermata" tabindex="0" aria-label="Fermata"><span aria-hidden="true"><span class="F"><span class="arc"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M4 23 C 18 0, 82 0, 96 23" vector-effect="non-scaling-stroke"/></svg><b></b></span><i class="stem"></i><i class="top"></i><i class="mid"></i></span>ermata</span></span> keeps the departure out of the wait</h2>
   <figure class="wide"><div class="plate"><img src="assets/fermata_variants.png" alt="Overview of Fermata. (a) Target chunk from a frame in a wait. The demonstrated chunk contains the lift after the cue. Fermata-hold replaces these actions with the held pose, Fermata-mask masks them from the loss, and Fermata-gate keeps the demonstrated targets. (b) Execution when the partner pauses. pi0.5 lifts before the cue. Fermata-hold and Fermata-mask execute the first 4 of 32 actions while a predicted chunk holds and then re-plan, and Fermata-gate holds the ego while a binary gate predicts a wait."></div></figure>
   <p class="prose"><b class="v hold">Fermata-hold</b> trains on the held pose during waits.<br><b class="v mask">Fermata-mask</b> drops the departure from the loss.<br><b class="v gate">Fermata-gate</b> stops the unchanged policy while a gate detects a wait.</p>
 </div></section>
 
 
-<section id="real"><div class="wrap">
+<section id="real" class="tint"><div class="wrap">
   <h2>Real-robot results</h2>
   <p class="lede">With a teleoperated partner pausing 8 s, Fermata-hold lifts π0.5 from <b>22%</b> to <b>50%</b>.</p>
 
@@ -496,7 +486,7 @@ footer{border-top:0}
   <div class="colchart" id="chart-real" style="margin-top:28px"></div>
 </div></section>
 
-<section id="bibtex" class="tint"><div class="wrap">
+<section id="bibtex"><div class="wrap">
   <h2>BibTeX</h2>
   <div class="bib"><button class="ctl copy" type="button" id="bib-copy">Copy</button><pre id="bib-text">@article{lee2026collaparte,
   title   = {Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners},
