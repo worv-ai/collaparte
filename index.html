@@ -4,7 +4,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CollaParte</title>
 <meta name="description" content="CollaParte benchmarks robot policies whose partner pauses or changes speed, and Fermata keeps the departure out of each wait.">
-<style>@font-face{font-family:"Google Sans Flex";src:url("assets/fonts/GoogleSansFlex.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23197a8a'/%3E%3Cpath d='M12 42 C 20 18, 44 18, 52 42' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='40' r='5' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://worv-ai.github.io/collaparte/">
+<meta property="og:title" content="CollaParte: Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners">
+<meta property="og:description" content="CollaParte benchmarks robot policies whose partner pauses or changes speed, and Fermata keeps the departure out of each wait.">
+<meta property="og:image" content="https://worv-ai.github.io/collaparte/assets/teaser.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CollaParte: Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners">
+<meta name="twitter:description" content="CollaParte benchmarks robot policies whose partner pauses or changes speed, and Fermata keeps the departure out of each wait.">
+<meta name="twitter:image" content="https://worv-ai.github.io/collaparte/assets/teaser.png">
+<style>
+@font-face{font-family:"Google Sans Flex";src:url("assets/fonts/GoogleSansFlex.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 
 /* Design tokens follow the COOK-E page (same author): warm paper ground, hairline cards, three corner radii.
    CollaParte keeps its teal accent and Google Sans Flex. */
@@ -80,6 +91,7 @@ p,dd{text-wrap:pretty}
 .site-links{display:flex;align-items:center;gap:1.25rem}
 .site-link{font:500 15px/1 var(--body);letter-spacing:0;color:var(--muted);text-decoration:none;transition:color .2s}
 .site-link:hover{color:var(--fg)}
+.site-link[aria-disabled="true"]{opacity:.5;cursor:default;pointer-events:none}
 
 /* Side rail table of contents (wide screens only). */
 .rail{display:none}
@@ -116,6 +128,7 @@ header h1{font:500 var(--t-sub)/1.3 var(--display);letter-spacing:-.015em;margin
 .btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .btn.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .btn.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn[aria-disabled="true"]{opacity:.55;cursor:default;pointer-events:none}
 .teaser{margin-top:2.25rem}
 
 /* Sections: one paper ground, separated by vertical space. */
@@ -354,7 +367,7 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
 <div class="site-top"><div class="site-top-in">
   <a class="site-home" href="#top">Colla<b>Parte</b></a>
   <nav class="site-links" aria-label="Links">
-    <a class="site-link" href="https://arxiv.org/abs/placeholder">Paper</a>
+    <span class="site-link" aria-disabled="true" title="arXiv preprint coming soon">Paper (soon)</span>
     <a class="site-link" href="https://github.com/worv-ai/collaparte">Code</a>
   </nav>
 </div></div>
@@ -380,7 +393,7 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
     <span><a href="https://jaeyoonjung.me/" target="_blank" rel="noopener noreferrer">Jaeyoon Jung</a><sup>4</sup></span>
     <span><a href="https://suhwanchoi.me/" target="_blank" rel="noopener noreferrer">Suhwan Choi</a><sup>5</sup></span>
     <span><a href="https://scholar.google.com/citations?user=ezJ82YMAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Jin Hyeon Kim</a><sup>2</sup></span>
-    <span><a href="https://cvlab.kaist.ac.kr/members/faculty" target="_blank" rel="noopener noreferrer">Seungryong Kim</a><sup>2,6,†</sup></span>
+    <span><a href="https://cvlab.kaist.ac.kr/members/faculty" target="_blank" rel="noopener noreferrer">Seungryong Kim</a><sup>2,†</sup></span>
     <span><a href="https://alohays.github.io/" target="_blank" rel="noopener noreferrer">Yunsung Lee</a><sup>4,†</sup></span>
   </p>
   <div class="affils" aria-label="Affiliations">
@@ -389,13 +402,11 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
     <span class="affil"><sup>3</sup><img src="assets/logos/eth_zurich.png" alt="ETH Zurich" style="width:108px"></span>
     <span class="affil"><sup>4</sup><img src="assets/logos/maum_ai.png" alt="Maum.ai" style="width:90px"></span>
     <span class="affil"><sup>5</sup><img src="assets/logos/seoul_national_university.png" alt="Seoul National University" style="width:72px"></span>
-    <!-- TODO: text wordmark until the Intent Robotics logo file is added to assets/logos/ -->
-    <span class="affil"><sup>6</sup><span class="logo-txt" role="img" aria-label="Intent Robotics">Intent Robotics</span></span>
   </div>
   <p class="contrib"><sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Co-corresponding authors</p>
   <div class="links">
-    <a class="btn primary" href="https://arxiv.org/abs/placeholder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h8M9 17h8" fill="none" stroke="currentColor" stroke-width="2"/></svg>Paper</a>
-    <a class="btn" href="https://github.com/worv-ai/collaparte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Code</a>
+    <span class="btn" aria-disabled="true" title="arXiv preprint coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h8M9 17h8" fill="none" stroke="currentColor" stroke-width="2"/></svg>Paper (soon)</span>
+    <a class="btn primary" href="https://github.com/worv-ai/collaparte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Code</a>
     <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H7zM13 7h4v4h-4zM7 11c0 3-1 5-3 6M13 11c0 3-1 5-3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>BibTeX</a>
   </div>
   <figure class="teaser" style="margin-inline:0">
@@ -444,7 +455,7 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
   </details>
 
   <h3 class="subhead">Simulation rollouts</h3>
-  <p class="lede">The same scene and pause, without and with Fermata-hold.</p>
+  <p class="lede">The same scene and pause, with and without Fermata-hold.</p>
   <div class="fsel-row">
     <label class="fsel"><span class="fsel-k">Policy</span>
       <select id="sim-model">
@@ -502,7 +513,7 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
 <section id="method"><div class="wrap">
   <div class="sec-head"><h2><span class="fermata" tabindex="0" aria-label="Fermata"><span aria-hidden="true"><span class="F"><span class="arc"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M4 23 C 18 0, 82 0, 96 23" vector-effect="non-scaling-stroke"/></svg><b></b></span><i class="stem"></i><i class="top"></i><i class="mid"></i></span>ermata</span></span> keeps the departure out of the wait</h2></div>
   <figure class="wide"><div class="plate"><img src="assets/fermata_variants.png" alt="Overview of Fermata. (a) Target chunk from a frame in a wait. The demonstrated chunk contains the lift after the cue. Fermata-hold replaces these actions with the held pose, Fermata-mask masks them from the loss, and Fermata-gate keeps the demonstrated targets. (b) Execution when the partner pauses. pi0.5 lifts before the cue. Fermata-hold and Fermata-mask execute the first 4 of 32 actions while a predicted chunk holds and then re-plan, and Fermata-gate holds the ego while a binary gate predicts a wait."></div></figure>
-  <p class="prose"><b class="v hold">Fermata-hold</b> trains on the held pose during waits.<br><b class="v mask">Fermata-mask</b> drops the departure from the loss.<br><b class="v gate">Fermata-gate</b> stops the unchanged policy while a gate detects a wait.</p>
+  <p class="prose"><b class="v hold">Fermata-hold</b> trains on the held pose during waits.<br><b class="v mask">Fermata-mask</b> drops the departure from the loss.<br><b class="v gate">Fermata-gate</b> holds the ego while a learned gate detects a wait.</p>
 </div></section>
 
 
@@ -581,12 +592,12 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
     ["π0.5","base",[46.4,26.2,9.8,12.4,39.2,21.9,38.1]],["+ Fermata-hold","hold",[44.8,37.0,28.6,32.8,32.0,32.6,63.5]],["+ Fermata-mask","mask",[48.0,40.6,26.6,34.4,39.6,35.3,63.6]],["+ Fermata-gate","gate",[48.8,43.0,34.2,29.6,38.8,36.4,67.2]],["+ oracle gate","oracle",[51.6,47.8,46.4,34.8,36.4,41.4,79.3]],
     ["FastWAM","base",[37.2,20.2,4.2,8.8,26.4,14.9,30.3]],["+ Fermata-hold","hold",[35.6,30.4,21.6,28.0,20.0,25.0,56.0]],["+ Fermata-mask","mask",[40.2,33.2,21.0,26.8,24.4,26.4,57.2]],["+ Fermata-gate","gate",[36.0,33.2,25.4,25.6,24.4,27.1,66.1]],["+ oracle gate","oracle",[37.2,36.2,34.8,25.2,24.4,30.2,75.6]],
     ["VPP2","base",[43.6,23.0,8.0,12.0,36.8,20.0,34.7]],["+ Fermata-hold","hold",[35.0,31.8,21.6,24.8,23.2,25.4,53.1]],["+ Fermata-mask","mask",[45.2,35.6,19.2,29.2,33.2,29.3,55.0]],["+ Fermata-gate","gate",[42.6,40.6,32.8,35.6,32.8,35.5,72.3]],["+ oracle gate","oracle",[46.4,43.8,42.8,35.6,36.8,39.8,79.2]],
-    ["Dual system"],
+    ["Dual-system"],
     ["Qwen + π0.5","base",[43.6,21.0,6.0,14.8,38.0,20.0,34.3]],["+ Fermata-hold","hold",[38.0,27.6,10.6,16.8,30.0,21.3,42.6]],
     ["Oracle S2 + π0.5","oracle",[42.2,32.6,13.2,17.2,37.2,25.1,44.2]],["+ Fermata-hold","oracle",[51.0,45.6,34.8,38.0,39.2,39.4,72.9]]
   ];
   const KINDS=[["base","Without Fermata"],["hold","+ Fermata-hold"],["mask","+ Fermata-mask"],["gate","+ Fermata-gate"],["oracle","+ oracle gate (privileged)"]];
-  const POL=[["DP","Diffusion Policy"],["π0.5","VLA"],["FastWAM","World action model"],["VPP2","World action model"]];
+  const POL=[["DP","Diffusion Policy"],["π0.5","VLA"],["FastWAM","World-action model"],["VPP2","World-action model"]];
   const MET={long:[2,50,10],mean:[5,50,10],orig:[0,60,10]};
   function policyRows(name){const i=TAB.findIndex(r=>r[0]===name&&r[1]==="base");return TAB.slice(i,i+5);}
   function mChart(m){
@@ -608,14 +619,14 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
     const head=`<thead><tr><th>Policy</th><th>Original</th><th>Pause<br>1–2 s</th><th>Pause<br>8–16 s</th><th>Speed<br>0.5×</th><th>Speed<br>1.5×</th><th>Mean over<br>shifts</th><th>Paired<br>success</th></tr></thead>`;
     const rows=TAB.map(r=>r.length===1?`<tr class="grp"><td colspan="8">${r[0]}</td></tr>`:
       `<tr class="v-${r[1]}"><td class="${r[0].startsWith("+")?"sub":""}">${r[0]}</td>${r[2].map(v=>`<td>${v.toFixed(1)}</td>`).join("")}</tr>`).join("");
-    document.getElementById("table-sim").innerHTML=`<table class="res">${head}<tbody>${rows}</tbody></table><p class="chartnote" style="text-align:left">Grey rows use privileged simulator state at test time. Mean over shifts averages the four timing shifts, and paired success is the share of the scenes solved under the original timing that are also solved under a shift.</p>`;
+    document.getElementById("table-sim").innerHTML=`<table class="res">${head}<tbody>${rows}</tbody></table><p class="chartnote" style="text-align:left">Gray rows use privileged simulator state at test time. Mean over shifts averages the four timing shifts, and paired success is the share of the scenes solved under the original timing that are also solved under a shift.</p>`;
   })();
   const bc=document.getElementById("bib-copy");
   if(bc)bc.addEventListener("click",()=>{const t=document.getElementById("bib-text").textContent;
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{bc.textContent="Copied";setTimeout(()=>bc.textContent="Copy",1500);}).catch(()=>{});});
   colChart(document.getElementById("chart-real"),[
-    ["Lift Pot","",25,55],["Handover Mic","",15,75],["Stack Blocks Three","",25,20,false,"",true],["Mean","3 tasks",22,50,true]],
-    100,25,["π0.5","π0.5 + Fermata-hold"],"");
+    ["Lift Pot","",25,55],["Handover Mic","",15,75],["Stack Blocks Three","",25,20],["Mean","3 tasks",22,50,true]],
+    100,25,["π0.5","π0.5 + Fermata-hold"],"8 s pause; mean over 20 trials per task (2 rounds of 10).");
 
   const clips={
     pot:{base:"assets/video/pot_pi05.mp4",ours:"assets/video/pot_fermata.mp4",note:"Task: both arms lift the pot by its handles."},

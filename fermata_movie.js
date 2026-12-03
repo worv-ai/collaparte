@@ -192,7 +192,7 @@
         const held = s.anim === "held" ? ease(clamp((k - .12) / .58)) : 0;
         laneTarget(X, C, a, held);
         const leak = Math.max(0, Math.min(8, Math.ceil((a + 30 - tl.cue) / 3.75)));
-        laneNote(held > .5 ? "Held-pose target: all 32 actions hold the pose until R grasps" : leak ? `Training target taken during the wait: ${leak * 4} of its 32 actions already lift` : "Training target of 32 actions: all hold", held > .5 ? C.acc : leak ? C.red : C.muted);
+        laneNote(held > .5 ? "Held-pose target: all 64 actions hold the pose until R grasps" : leak ? `Training target taken during the wait: ${leak * 8} of its 64 actions already lift` : "Training target of 64 actions: all hold", held > .5 ? C.acc : leak ? C.red : C.muted);
       });
       setBadges("");
     }
