@@ -1,0 +1,290 @@
+[
+ {
+  "family": "fastwam",
+  "idx": "0",
+  "task": "Handover Mic",
+  "pause": "Pause8",
+  "pause_s": [
+   11.996,
+   19.996000000000002
+  ],
+  "cue_s": 20.392,
+  "duration_s": 44.0,
+  "base": "assets/sim/fastwam__0-handover_mic-Pause8-s8050003_base.mp4",
+  "ours": "assets/sim/fastwam__0-handover_mic-Pause8-s8050003_ours.mp4",
+  "base_ok": false,
+  "ours_ok": true
+ },
+ {
+  "family": "fastwam",
+  "idx": "1",
+  "task": "Handover Block",
+  "pause": "Pause16",
+  "pause_s": [
+   11.672,
+   27.672
+  ],
+  "cue_s": 28.468,
+  "duration_s": 64.0,
+  "base": "assets/sim/fastwam__1-handover_block-Pause16-s8040039_base.mp4",
+  "ours": "assets/sim/fastwam__1-handover_block-Pause16-s8040039_ours.mp4",
+  "base_ok": false,
+  "ours_ok": true
+ },
+ {
+  "family": "fastwam",
+  "idx": "2",
+  "task": "Lift Pot",
+  "pause": "Pause2",
+  "pause_s": [
+   3.724,
+   5.724
+  ],
+  "cue_s": null,
+  "duration_s": 26.0,
+  "base": "assets/sim/fastwam__2-lift_pot-Pause2-s8070036_base.mp4",
+  "ours": "assets/sim/fastwam__2-lift_pot-Pause2-s8070036_ours.mp4",
+  "base_ok": false,
+  "ours_ok": true
+ },
+ {
+  "family": "fastwam",
+  "idx": "3",
+  "task": "Grab Roller",
+  "pause": "Pause8",
+  "pause_s": [
+   2.688,
+   10.688
+  ],
+  "cue_s": null,
+  "duration_s": 32.0,
+  "base": "assets/sim/fastwam__3-grab_roller-Pause8-s8030000_base.mp4",
+  "ours": "assets/sim/fastwam__3-grab_roller-Pause8-s8030000_ours.mp4",
+  "base_ok": false,
+  "ours_ok": true
+ },
+ {
+  "family": "fastwam",
+  "idx": "4",
+  "task": "Put Bottles Dustbin",
+  "pause": "Pause16",
+  "pause_s": [
+   15.928,
+   31.928
+  ],
+  "cue_s": null,
+  "duration_s": 118.0,
+  "base": "assets/sim/fastwam__4-put_bottles_dustbin-Pause16-s8090026_base.mp4",
+  "ours": "assets/sim/fastwam__4-put_bottles_dustbin-Pause16-s8090026_ours.mp4",
+  "base_ok": false,
+  "ours_ok": true
+ },
+ {
+  "family": "fastwam",
+  "idx": "5",
+  "task": "Grab Roller",
+  "pause": "Pause8",
+  "pause_s": [
+   3.008,
+   11.008
+  ],
+  "cue_s": null,
+  "duration_s": 32.0,
+  "base": "assets/sim/fastwam__5-grab_roller-Pause8-s8030022_base.mp4",
+  "ours": "assets/sim/fastwam__5-grab_roller-Pause8-s8030022_ours.mp4",
+  "base_ok": true,
+  "ours_ok": false
+ },
+ {
+  "family": "pi05",
+  "idx": "0",
+  "task": "Handover Mic",
+  "pause": "Pause8",
+  "pause_s": [
+   11.996,
+   19.996000000000002
+  ],
+  "cue_s": 20.392,
+  "duration_s": 44.0,
+  "base": "assets/sim/pi05__0-handover_mic-Pause8-s8050003_base.mp4",
+  "ours": "assets/sim/pi05__0-handover_mic-Pause8-s8050003_ours.mp4",
+  "base_ok": false,
+  "ours_ok": true
+ },
+ {
+  "family": "pi05",
+  "idx": "1",
+  "task": "Handover Block",
+  "pause": "Pause16",
+  "pause_s": [
+   11.72,
+   27.72
+  ],
+  "cue_s": 28.516,
+  "duration_s": 64.0,
+  "base": "assets/sim/pi05__1-handover_block-Pause16-s8041370_base.mp4",
+  "ours": "assets/sim/pi05__1-handover_block-Pause16-s8041370_ours.mp4",
+  "base_ok": false,
+  "ours_ok": true
+ },
+ {
+  "family": "pi05",
+  "idx": "2",
+  "task": "Lift Pot",
+  "pause": "Pause1",
+  "pause_s": [
+   3.688,
+   4.688000000000001
+  ],
+  "cue_s": null,
+  "duration_s": 25.0,
+  "base": "assets/sim/pi05__2-lift_pot-Pause1-s8070011_base.mp4",
+  "ours": "assets/sim/pi05__2-lift_pot-Pause1-s8070011_ours.mp4",
+  "base_ok": false,
+  "ours_ok": true
+ },
+ {
+  "family": "pi05",
+  "idx": "3",
+  "task": "Grab Roller",
+  "pause": "Pause8",
+  "pause_s": [
+   2.688,
+   10.688
+  ],
+  "cue_s": null,
+  "duration_s": 32.0,
+  "base": "assets/sim/pi05__3-grab_roller-Pause8-s8030000_base.mp4",
+  "ours": "assets/sim/pi05__3-grab_roller-Pause8-s8030000_ours.mp4",
+  "base_ok": false,
+  "ours_ok": true
+ },
+ {
+  "family": "pi05",
+  "idx": "4",
+  "task": "Put Bottles Dustbin",
+  "pause": "Pause16",
+  "pause_s": [
+   24.188,
+   40.188
+  ],
+  "cue_s": null,
+  "duration_s": 118.0,
+  "base": "assets/sim/pi05__4-put_bottles_dustbin-Pause16-s8090038_base.mp4",
+  "ours": "assets/sim/pi05__4-put_bottles_dustbin-Pause16-s8090038_ours.mp4",
+  "base_ok": false,
+  "ours_ok": true
+ },
+ {
+  "family": "pi05",
+  "idx": "5",
+  "task": "Grab Roller",
+  "pause": "Pause8",
+  "pause_s": [
+   2.976,
+   10.975999999999999
+  ],
+  "cue_s": null,
+  "duration_s": 32.0,
+  "base": "assets/sim/pi05__5-grab_roller-Pause8-s8030021_base.mp4",
+  "ours": "assets/sim/pi05__5-grab_roller-Pause8-s8030021_ours.mp4",
+  "base_ok": true,
+  "ours_ok": false
+ },
+ {
+  "family": "vpp2",
+  "idx": "0",
+  "task": "Handover Mic",
+  "pause": "Pause8",
+  "pause_s": [
+   11.996,
+   19.996000000000002
+  ],
+  "cue_s": 20.392,
+  "duration_s": 44.0,
+  "base": "assets/sim/vpp2__0-handover_mic-Pause8-s8050003_base.mp4",
+  "ours": "assets/sim/vpp2__0-handover_mic-Pause8-s8050003_ours.mp4",
+  "base_ok": false,
+  "ours_ok": true
+ },
+ {
+  "family": "vpp2",
+  "idx": "1",
+  "task": "Handover Block",
+  "pause": "Pause16",
+  "pause_s": [
+   10.628,
+   26.628
+  ],
+  "cue_s": 27.424,
+  "duration_s": 64.0,
+  "base": "assets/sim/vpp2__1-handover_block-Pause16-s8040028_base.mp4",
+  "ours": "assets/sim/vpp2__1-handover_block-Pause16-s8040028_ours.mp4",
+  "base_ok": false,
+  "ours_ok": true
+ },
+ {
+  "family": "vpp2",
+  "idx": "2",
+  "task": "Lift Pot",
+  "pause": "Pause2",
+  "pause_s": [
+   3.46,
+   5.46
+  ],
+  "cue_s": null,
+  "duration_s": 26.0,
+  "base": "assets/sim/vpp2__2-lift_pot-Pause2-s8071310_base.mp4",
+  "ours": "assets/sim/vpp2__2-lift_pot-Pause2-s8071310_ours.mp4",
+  "base_ok": false,
+  "ours_ok": true
+ },
+ {
+  "family": "vpp2",
+  "idx": "3",
+  "task": "Grab Roller",
+  "pause": "Pause8",
+  "pause_s": [
+   2.336,
+   10.336
+  ],
+  "cue_s": null,
+  "duration_s": 32.0,
+  "base": "assets/sim/vpp2__3-grab_roller-Pause8-s8030020_base.mp4",
+  "ours": "assets/sim/vpp2__3-grab_roller-Pause8-s8030020_ours.mp4",
+  "base_ok": false,
+  "ours_ok": true
+ },
+ {
+  "family": "vpp2",
+  "idx": "4",
+  "task": "Put Bottles Dustbin",
+  "pause": "Pause16",
+  "pause_s": [
+   15.928,
+   31.928
+  ],
+  "cue_s": null,
+  "duration_s": 118.0,
+  "base": "assets/sim/vpp2__4-put_bottles_dustbin-Pause16-s8090026_base.mp4",
+  "ours": "assets/sim/vpp2__4-put_bottles_dustbin-Pause16-s8090026_ours.mp4",
+  "base_ok": false,
+  "ours_ok": true
+ },
+ {
+  "family": "vpp2",
+  "idx": "5",
+  "task": "Grab Roller",
+  "pause": "Pause8",
+  "pause_s": [
+   3.052,
+   11.052
+  ],
+  "cue_s": null,
+  "duration_s": 32.0,
+  "base": "assets/sim/vpp2__5-grab_roller-Pause8-s8031091_base.mp4",
+  "ours": "assets/sim/vpp2__5-grab_roller-Pause8-s8031091_ours.mp4",
+  "base_ok": true,
+  "ours_ok": false
+ }
+]
