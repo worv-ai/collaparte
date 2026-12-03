@@ -1,0 +1,102 @@
+{
+  "fabrica_beam": {
+    "planner_seed": 0,
+    "settle_steps": 500,
+    "instruction": "Assemble the beam: hold the base, insert both posts, and fit both caps. Release the completed assembly.",
+    "settings": {
+      "assembly_physics": "solver_inertia",
+      "assembly_disable_pcm": true,
+      "assembly_urdf_mass": true,
+      "assembly_depenetration_velocity": 0.5,
+      "assembly_position_iterations": 64,
+      "assembly_robot_position_iterations": 64,
+      "assembly_velocity_iterations": 1,
+      "assembly_arm_friction": 0.005,
+      "assembly_camera_appearance": "hidden",
+      "assembly_order": "left_first",
+      "assembly_efficient_plan": true,
+      "assembly_cap_offset_y": -0.025,
+      "assembly_cap_grasp_force": 50,
+      "assembly_insertion_control": "pose",
+      "assembly_insertion_speed": 0.03,
+      "assembly_insertion_angular_speed": 0.1,
+      "assembly_post_insertion_speed": 0.01,
+      "assembly_post_insertion_angular_speed": 0.02,
+      "assembly_seat_position_tolerance": 0.00145,
+      "assembly_correction_settle_seconds": 1,
+      "assembly_cap_clearance": 0.02,
+      "assembly_free_acceleration": 4,
+      "assembly_distance_timed_gripper": true,
+      "assembly_adaptive_settling": true,
+      "assembly_continuous_seat": true,
+      "assembly_stop_on_completion": true
+    }
+  },
+  "fabrica_plumbers_block": {
+    "planner_seed": 1,
+    "settle_steps": 1000,
+    "instruction": "Assemble the plumber's block: hold the base, insert the tube, fit the cap and both pins, then release the assembly.",
+    "settings": {
+      "assembly_physics": "solver_inertia",
+      "assembly_disable_pcm": true,
+      "assembly_urdf_mass": true,
+      "assembly_depenetration_velocity": 0.5,
+      "assembly_position_iterations": 64,
+      "assembly_robot_position_iterations": 64,
+      "assembly_velocity_iterations": 1,
+      "assembly_arm_friction": 0.005,
+      "assembly_camera_appearance": "hidden",
+      "assembly_grasp_force": 80
+    },
+    "variant_options": {
+      "metadata": "source-complete.json",
+      "holder_candidate_start": 5,
+      "compact_cycle": true,
+      "motion_acceleration": 16,
+      "held_acceleration": 1,
+      "support_retreat_acceleration": 16,
+      "coarse_assembly": true,
+      "open_time_scale": 0.25,
+      "finish_gripper": true,
+      "insertion_speed": 0.04,
+      "angular_speed": 0.4,
+      "pin_speed": 0.05,
+      "completion_wait": 0,
+      "finish_at_retreat": true
+    }
+  },
+  "fabrica_stool": {
+    "planner_seed": 1,
+    "settle_steps": 1000,
+    "instruction": "Assemble the stool: support the seat, insert all four legs and fit their caps, changing the supporting hand as needed. Release the completed assembly.",
+    "settings": {
+      "assembly_physics": "solver_inertia",
+      "assembly_disable_pcm": true,
+      "assembly_urdf_mass": true,
+      "assembly_depenetration_velocity": 0.5,
+      "assembly_position_iterations": 64,
+      "assembly_robot_position_iterations": 64,
+      "assembly_velocity_iterations": 1,
+      "assembly_arm_friction": 0.005,
+      "assembly_camera_appearance": "hidden",
+      "assembly_grasp_force": 80
+    },
+    "variant_options": {
+      "metadata": "source-caps.json",
+      "compact_cycle": true,
+      "motion_acceleration": 4,
+      "held_acceleration": 4,
+      "contact_acceleration": 1,
+      "insertion_speed": 0.06,
+      "angular_speed": 0.1,
+      "coarse_assembly": true,
+      "cap_clearance": 0.02,
+      "insertion_step": 0.005,
+      "direct_next_pickup": true,
+      "finish_at_retreat": true,
+      "open_time_scale": 0.2,
+      "trim_close_padding": true,
+      "holder_candidate_start": 28
+    }
+  }
+}

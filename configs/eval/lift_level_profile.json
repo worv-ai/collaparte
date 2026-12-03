@@ -1,0 +1,45 @@
+{
+  "schema": "lift-level-success-profile-v1",
+  "id": "abc-severe-tilt45-v1",
+  "status": "user-defined default; representative boundary/actual integration follows",
+  "rule": "actual object tilt >=45 degrees at any sample in the observed lift interval fails; later recovery does not clear it",
+  "description": "guards against severe tilt; not a strict level-keeping criterion",
+  "threshold_origin": "User direction 2026-11-11; not fitted to model SR or expert pass rate",
+  "composition": "existing physical goal AND severe-tilt interval guard",
+  "tasks": {
+    "lift_pot": {
+      "base_physical_completion": "physical-completion-v2",
+      "limits": {
+        "onset_rise_m": 0.001,
+        "onset_confirm_s": 0.02,
+        "completion_hold_s": 0.0,
+        "tilt_threshold_deg": 45.0,
+        "max_continuous_violation_s": 0.0,
+        "max_total_violation_s": 0.0,
+        "max_sample_gap_s": 0.004001
+      }
+    },
+    "grab_roller": {
+      "base_physical_completion": "physical-completion-v1",
+      "limits": {
+        "onset_rise_m": 0.001,
+        "onset_confirm_s": 0.02,
+        "completion_hold_s": 0.0,
+        "tilt_threshold_deg": 45.0,
+        "max_continuous_violation_s": 0.0,
+        "max_total_violation_s": 0.0,
+        "max_sample_gap_s": 0.004001
+      }
+    }
+  },
+  "official_profiles_changed": false,
+  "collection_interval": "defer_completion=True; finish at actual demonstration termination, including ascent after the first minimum-height goal",
+  "runtime_interval": "existing episode physical-goal termination; no sourceclock/perturbation is used to choose the lift onset",
+  "evidence_scope": "Old342710/342715 summaries cover their recorded interval only; new collection uses full-trajectory finish",
+  "prior_tilted_case": {
+    "measured_full_trace_peak_deg": 18.333737678406322,
+    "tilt45_only_result": "PASS",
+    "old3deg_pilot_result": "FAIL",
+    "other_physical_goals_unchanged": true
+  }
+}

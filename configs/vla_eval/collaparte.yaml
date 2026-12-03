@@ -1,0 +1,16 @@
+# vla-eval run config for CollaParte (README "Evaluate with vla-eval"). One vla-eval task = one frozen episode, named
+# <task>/<condition>; `tasks:` below filters by that name or by condition (suite). Run inside the simulator environment:
+#   vla-eval run --no-docker -c configs/vla_eval/collaparte.yaml [--eval-id ID --shard-id i --num-shards n]   (same ID on every shard)
+server:
+  url: ws://127.0.0.1:8000
+  timeout: 600            # the first observation of a FermataServer session may load the policy
+output_dir: results/vla-eval
+benchmarks:
+  - benchmark: fermata.vla_eval:CollaParteBenchmark
+    episodes_per_task: 1
+    # tasks: [Pause8, Pause16]
+    params:
+      eval_root: data/eval                # the collaparte-eval release (README "Data and checkpoints"): <task>/eval-manifest.json
+      # tasks: [hanging_mug]
+      # conditions: [Demo, Pause1]
+      # robotwin / assets: default to $FERMATA_ROBOTWIN / $FERMATA_ASSETS

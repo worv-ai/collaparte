@@ -1,0 +1,322 @@
+
+--- a/scripts/ds_configs/ds_zero1_config.json	2026-04-03 11:39:00.000000000 +0000
++++ b/scripts/ds_configs/ds_zero1_config.json	2026-10-11 15:07:19.142582067 +0000
+@@ -2,6 +2,11 @@
+   "train_batch_size": "auto",
+   "train_micro_batch_size_per_gpu": "auto",
+   "gradient_accumulation_steps": "auto",
++  "gradient_clipping": 1.0,
++  "bf16": {
++    "enabled": true,
++    "check_grad_overflow": true
++  },
+   "zero_optimization": {
+     "stage": 1,
+     "offload_optimizer": {
+
+--- a/src/fastwam/datasets/lerobot/robot_video_dataset.py	2026-04-03 11:39:00.000000000 +0000
++++ b/src/fastwam/datasets/lerobot/robot_video_dataset.py	2026-10-11 15:07:19.110585111 +0000
+@@ -229,7 +229,9 @@
+             "context_mask": context_mask,
+             "image_is_pad": image_is_pad,
+             "action_is_pad": sample["action_is_pad"],
++            "action_dim_is_pad": sample["action_dim_is_pad"],
+             "proprio_is_pad": sample["proprio_is_pad"],
++            "idx": sample["idx"],
+         }
+         return data
+ 
+
+--- a/src/fastwam/models/wan22/fastwam.py	2026-04-03 11:39:00.000000000 +0000
++++ b/src/fastwam/models/wan22/fastwam.py	2026-10-11 15:07:19.110585111 +0000
+@@ -322,6 +322,20 @@
+                     f"got {tuple(action_is_pad.shape)} vs expected ({batch_size}, {action_horizon})"
+                 )
+ 
++        action_dim_is_pad = sample.get("action_dim_is_pad", None)
++        if action_dim_is_pad is not None:
++            if action_dim_is_pad.ndim != 2:
++                raise ValueError(
++                    "`sample['action_dim_is_pad']` must be 2D [B, D], "
++                    f"got shape {tuple(action_dim_is_pad.shape)}"
++                )
++            if action_dim_is_pad.shape[0] != batch_size or action_dim_is_pad.shape[1] != action.shape[2]:
++                raise ValueError(
++                    "`sample['action_dim_is_pad']` shape mismatch: "
++                    f"got {tuple(action_dim_is_pad.shape)} vs expected "
++                    f"({batch_size}, {action.shape[2]})"
++                )
++
+         image_is_pad = sample.get("image_is_pad", None)
+         if image_is_pad is not None:
+             if image_is_pad.ndim != 2:
+@@ -368,6 +382,8 @@
+ 
+         if action_is_pad is not None:
+             action_is_pad = action_is_pad.to(device=self.device, dtype=torch.bool, non_blocking=True)
++        if action_dim_is_pad is not None:
++            action_dim_is_pad = action_dim_is_pad.to(device=self.device, dtype=torch.bool, non_blocking=True)
+         if image_is_pad is not None:
+             image_is_pad = image_is_pad.to(device=self.device, dtype=torch.bool, non_blocking=True)
+ 
+@@ -379,6 +395,7 @@
+             "fuse_vae_embedding_in_latents": fuse_flag,
+             "action": action,
+             "action_is_pad": action_is_pad,
++            "action_dim_is_pad": action_dim_is_pad,
+             "image_is_pad": image_is_pad,
+         }
+ 
+@@ -453,6 +470,7 @@
+         context_mask = inputs["context_mask"]
+         action = inputs["action"]
+         action_is_pad = inputs["action_is_pad"]
++        action_dim_is_pad = inputs["action_dim_is_pad"]
+         image_is_pad = inputs["image_is_pad"]
+ 
+         noise_video = torch.randn_like(input_latents)
+@@ -547,7 +565,18 @@
+         )
+         loss_video = (loss_video_per_sample * video_weight).mean()
+ 
+-        action_loss_token = F.mse_loss(pred_action.float(), target_action.float(), reduction="none").mean(dim=2) # [B, T]
++        action_loss_element = F.mse_loss(pred_action.float(), target_action.float(), reduction="none")
++        if action_dim_is_pad is not None:
++            valid_dim = (~action_dim_is_pad).to(
++                device=action_loss_element.device, dtype=action_loss_element.dtype
++            )
++            if bool((valid_dim.sum(dim=1) == 0).any().item()):
++                raise ValueError("Every sample must contain at least one valid action dimension.")
++            action_loss_token = (action_loss_element * valid_dim.unsqueeze(1)).sum(dim=2)
++            action_loss_token = action_loss_token / valid_dim.sum(dim=1).unsqueeze(1)
++        else:
++            action_loss_token = action_loss_element.mean(dim=2)
++
+         if action_is_pad is not None:
+             valid = (~action_is_pad).to(device=action_loss_token.device, dtype=action_loss_token.dtype)
+             valid_sum = valid.sum(dim=1).clamp(min=1.0)
+
+--- a/src/fastwam/trainer.py	2026-04-03 11:39:00.000000000 +0000
++++ b/src/fastwam/trainer.py	2026-10-11 15:26:37.629379384 +0000
+@@ -56,6 +56,31 @@
+             )
+         self.wandb_enabled = bool(cfg.wandb.enabled)
+ 
++        # DeepSpeed 0.18.5 casts the sum of squared FP64 gradient norms to FP32.
++        # Large but finite gradients overflow at that cast, disable clipping,
++        # and can corrupt AdamW state. Keep the reduction in FP64.
++        if os.environ.get("ACCELERATE_USE_DEEPSPEED", "false").lower() == "true":
++            from deepspeed.runtime.zero import stage_1_and_2 as zero_stage_1_and_2
++
++            def _fp64_global_grad_norm(engine, gradients, params, norm_type=2):
++                del params
++                if float(norm_type) != 2.0:
++                    raise ValueError("FastWAM DeepSpeed guard supports only L2 gradient norm")
++                local_sum = torch.zeros((), dtype=torch.float64, device=engine.device)
++                for gradient in gradients:
++                    if gradient is not None:
++                        local_sum.add_(gradient.detach().double().square().sum())
++                torch.distributed.all_reduce(
++                    local_sum, op=torch.distributed.ReduceOp.SUM, group=engine.dp_process_group
++                )
++                engine._model_parallel_all_reduce(local_sum, torch.distributed.ReduceOp.SUM)
++                return local_sum.sqrt()
++
++            zero_stage_1_and_2.DeepSpeedZeroOptimizer.get_grad_norm_direct = (
++                _fp64_global_grad_norm
++            )
++            logger.info("Enabled FP64 DeepSpeed global gradient norm reduction")
++
+         self.accelerator = Accelerator(
+             gradient_accumulation_steps=self.gradient_accumulation_steps,
+             mixed_precision=self.mixed_precision,
+@@ -78,6 +103,16 @@
+         self._assert_dataset_length_consistent(self.train_dataset, "train_dataset")
+         if self.val_dataset is not None:
+             self._assert_dataset_length_consistent(self.val_dataset, "val_dataset")
++        self._preloaded_weight_checkpoint = False
++        if self.resume:
++            resume_path = Path(str(self.resume))
++            if resume_path.is_file():
++                # Load weights before DeepSpeed creates FP32 master parameters.
++                # Loading only the bf16 model after accelerator.prepare() leaves
++                # stale master parameters that overwrite the checkpoint at step 1.
++                logger.info("Loading weight checkpoint before DeepSpeed initialization: %s", self.resume)
++                self.model.load_checkpoint(str(resume_path), optimizer=None)
++                self._preloaded_weight_checkpoint = True
+ 
+         # Freeze non-trainable modules before optimizer/deepspeed initialization.
+         # This keeps DiT (+ optional proprio encoder) as trainable when ZeRO builds optimizer state.
+@@ -86,11 +121,29 @@
+         proprio_encoder = getattr(self.model, "proprio_encoder", None)
+         if proprio_encoder is not None:
+             trainable_params.extend(list(proprio_encoder.parameters()))
++        # ZeRO replaces every optimizer parameter group with one flat FP32
++        # partition. Keep each partition small enough for single-tensor AdamW,
++        # whose sqrt operation allocates a temporary tensor of the same size.
++        max_group_numel = 268_435_456
++        optimizer_groups = []
++        current_group = []
++        current_numel = 0
++        for parameter in trainable_params:
++            if current_group and current_numel + parameter.numel() > max_group_numel:
++                optimizer_groups.append({"params": current_group})
++                current_group = []
++                current_numel = 0
++            current_group.append(parameter)
++            current_numel += parameter.numel()
++        if current_group:
++            optimizer_groups.append({"params": current_group})
++        logger.info("Split AdamW parameters into %d groups", len(optimizer_groups))
+         self.optimizer = torch.optim.AdamW(
+-            trainable_params,
++            optimizer_groups,
+             lr=self.learning_rate,
+             weight_decay=self.weight_decay,
+             betas=(0.9, 0.95),
++            foreach=False,
+         )
+         
+         self.train_loader = self._build_loader(self.train_dataset, worker_init_fn=worker_init_fn)
+@@ -120,10 +173,23 @@
+         self.model, self.optimizer, self.train_loader, self.scheduler = self.accelerator.prepare(
+             self.model, self.optimizer, self.train_loader, self.scheduler
+         )
++        if self.accelerator.distributed_type.name == "DEEPSPEED":
++            engine = self.model
++            logger.info(
++                "DeepSpeed runtime: clip_grad=%s bf16_enabled=%s check_grad_overflow=%s",
++                getattr(engine.optimizer, "clip_grad", None),
++                engine.bfloat16_enabled(),
++                getattr(engine.optimizer, "check_grad_overflow", None),
++            )
+         self.optimizer.zero_grad(set_to_none=True)
+         self.wandb_run = None
+         self._init_wandb()
+-        self._resume_or_load_checkpoint()
++        # W&B initializes only on the main rank and may advance framework RNGs.
++        # Restore each rank's deterministic training seed after logging setup so
++        # enabling W&B does not change batches or diffusion timesteps.
++        set_global_seed(self.seed)
++        if not self._preloaded_weight_checkpoint:
++            self._resume_or_load_checkpoint()
+ 
+         val_size = len(self.val_dataset) if self.val_dataset is not None else len(self.train_dataset)
+         logger.info("Train/val dataset size: %d/%d", len(self.train_dataset), val_size)
+@@ -655,6 +721,27 @@
+         data_iter = iter(self.train_loader)
+         self.run_start_step = self.global_step
+         self.run_start_time = time.perf_counter()
++        memory_trace_base = os.environ.get("FASTWAM_MEMORY_TRACE")
++
++        def trace_cuda_memory(stage: str):
++            if not memory_trace_base or not torch.cuda.is_available():
++                return
++            torch.cuda.synchronize()
++            payload = {
++                "stage": stage,
++                "wall_time": time.time(),
++                "rank": int(self.accelerator.process_index),
++                "global_step": int(self.global_step),
++                "allocated_bytes": int(torch.cuda.memory_allocated()),
++                "reserved_bytes": int(torch.cuda.memory_reserved()),
++                "peak_allocated_bytes": int(torch.cuda.max_memory_allocated()),
++                "peak_reserved_bytes": int(torch.cuda.max_memory_reserved()),
++            }
++            trace_path = Path(
++                f"{memory_trace_base}.rank{self.accelerator.process_index}.jsonl"
++            )
++            with trace_path.open("a", encoding="utf-8") as stream:
++                stream.write(json.dumps(payload, sort_keys=True) + "\n")
+ 
+         while self.global_step < self.max_steps:
+             try:
+@@ -667,20 +754,74 @@
+                 data_iter = iter(self.train_loader)
+                 continue
+ 
++            torch.cuda.reset_peak_memory_stats()
++            trace_cuda_memory("forward_start")
+             with self.accelerator.accumulate(self.model):
+                 train_model = self.model if hasattr(self.model, "training_loss") else self.accelerator.unwrap_model(self.model)
+ 
+                 with self.accelerator.autocast():
+                     loss, loss_dict = train_model.training_loss(sample)
++                trace_cuda_memory("forward_end")
++                finite_loss = torch.isfinite(loss.detach()).to(dtype=torch.int32)
++                all_finite = self.accelerator.reduce(finite_loss, reduction="min")
++                if not bool(all_finite.item()):
++                    raise FloatingPointError(
++                        f"Non-finite loss before backward at global_step={self.global_step}: {loss.detach()}"
++                    )
+                 self.accelerator.backward(loss)
++                trace_cuda_memory("backward_end")
+ 
+                 if self.accelerator.sync_gradients:
+                     grad_norm = self.accelerator.clip_grad_norm_(self.model.parameters(), self.max_grad_norm)
++                    if grad_norm is None:
++                        raise RuntimeError(
++                            "Gradient norm is unavailable before optimizer step at "
++                            f"global_step={self.global_step}"
++                        )
++                    if not bool(torch.isfinite(torch.as_tensor(grad_norm)).all().item()):
++                        raise FloatingPointError(
++                            f"Non-finite gradient norm before optimizer step at global_step={self.global_step}: {grad_norm}"
++                        )
++                    local_bad_grads = []
++                    for name, parameter in self.model.named_parameters():
++                        if parameter.grad is not None and not bool(torch.isfinite(parameter.grad).all().item()):
++                            local_bad_grads.append(name)
++                    bad_grad_count = torch.tensor(
++                        len(local_bad_grads), device=loss.device, dtype=torch.int32
++                    )
++                    total_bad_grad_count = self.accelerator.reduce(bad_grad_count, reduction="sum")
++                    if int(total_bad_grad_count.item()) > 0:
++                        raise FloatingPointError(
++                            "Non-finite parameter gradients before optimizer step at "
++                            f"global_step={self.global_step}, local_names={local_bad_grads[:8]}"
++                        )
+                     self.optimizer.step()
++                    local_bad_params = []
++                    for name, parameter in self.model.named_parameters():
++                        if not bool(torch.isfinite(parameter).all().item()):
++                            local_bad_params.append(name)
++                    bad_param_count = torch.tensor(
++                        len(local_bad_params), device=loss.device, dtype=torch.int32
++                    )
++                    total_bad_param_count = self.accelerator.reduce(bad_param_count, reduction="sum")
++                    if int(total_bad_param_count.item()) > 0:
++                        raise FloatingPointError(
++                            "Non-finite model parameters after optimizer step at "
++                            f"global_step={self.global_step}, local_names={local_bad_params[:8]}"
++                        )
++                    if self.accelerator.optimizer_step_was_skipped:
++                        if self.accelerator.is_main_process:
++                            logger.warning(
++                                "Skipping non-finite DeepSpeed update at global_step=%d",
++                                self.global_step,
++                            )
++                        self.optimizer.zero_grad(set_to_none=True)
++                        continue
+                     if not self.accelerator.optimizer_step_was_skipped:
+                         self.scheduler.step()
+                     self.optimizer.zero_grad(set_to_none=True)
+                     self.global_step += 1
++                    trace_cuda_memory("optimizer_end")
+                     global_loss = float(
+                         self.accelerator.gather(loss.detach().float().reshape(1)).mean().item()
+                     )
+@@ -770,6 +911,13 @@
+                             )
+ 
+                     if self.global_step >= self.max_steps:
++                        if bool(self.cfg.get("skip_final_checkpoint", False)):
++                            if self.accelerator.is_main_process:
++                                logger.info(
++                                    "[done] max_steps reached step=%d without checkpoint",
++                                    self.global_step,
++                                )
++                            return
+                         ckpt_info = self.save_checkpoint()
+                         if self.accelerator.is_main_process:
+                             logger.info(

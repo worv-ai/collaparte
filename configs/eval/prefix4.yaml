@@ -1,0 +1,6 @@
+# Paper protocol for one (task, condition) unit; paths are supplied on the command line.
+execution: {enabled: true, wait_steps: 4, joint_eps: 0.01, gripper_eps: 0.01, stationary_prefix: 4}   # Fermata prefix4
+# fixed K32:  {enabled: true, fixed_execute_steps: 32}      TE: {enabled: true, chunk_exec: te}      RTC: {enabled: true, chunk_exec: rtc}
+clock: robotwin-source-clock-v1       # 15 physics ticks per action, 250 Hz
+lift_level_profile: configs/eval/lift_level_profile.json   # lift_pot, grab_roller only
+gjk_triangle_threshold: 1.4210854715202004e-14             # 2**-46, corrected PhysX build (see fermata/sim/physics.py)

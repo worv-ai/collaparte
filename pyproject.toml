@@ -1,0 +1,17 @@
+[project]
+name = "fermata"
+version = "0.1.0"
+description = "Fermata: partner-aware chunk execution for bimanual VLAs (collection, training, evaluation)"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+# numpy/scipy/pyyaml are the only hard dependencies of the evaluation core. The simulator (SAPIEN + RoboTwin, pinned
+# commit c3ddfa8, see README) and the policy libraries (torch, lerobot for pi05) are installed separately.
+dependencies = ["numpy", "scipy", "pyyaml"]
+
+[project.optional-dependencies]
+sim = ["trimesh>=4,<5", "transforms3d"]
+train = ["av>=12", "pyarrow", "opencv-python-headless"]   # the episode store (pack, training data)
+vla-eval = ["vla-eval"]   # sim env (Python 3.10): pip install --ignore-requires-python vla-eval
+
+[tool.setuptools.packages.find]
+include = ["fermata*"]

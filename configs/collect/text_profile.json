@@ -1,0 +1,3206 @@
+{
+  "version": "variational-native11-text-v1",
+  "tasks": {
+    "lift_pot": {
+      "main": {
+        "goal": "Lift the pot together, keeping it level throughout the lift.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "approach",
+            "object": null,
+            "text": "move the left gripper toward its pot handle.",
+            "previous_text": "move the left gripper toward its pot handle.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp",
+            "object": null,
+            "text": "secure the pot handle with the left gripper.",
+            "previous_text": "secure the pot handle with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "lift",
+            "object": null,
+            "text": "Lift the pot together with the other hand and keep the pot level throughout the lift.",
+            "previous_text": "lift the pot together with the other hand and keep it stable.",
+            "definition_pending": [
+              "level criterion fixed from representative measurements"
+            ]
+          },
+          {
+            "arm": "left",
+            "step_id": "wait_partner_approach",
+            "object": null,
+            "text": "keep the left gripper still near its handle and wait for the other hand to approach.",
+            "previous_text": "keep the left gripper still near its handle and wait for the other hand to approach.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "maintain the left grasp and wait until both hands are ready to lift.",
+            "previous_text": "maintain the left grasp and wait until both hands are ready to lift.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach",
+            "object": null,
+            "text": "move the right gripper toward its pot handle.",
+            "previous_text": "move the right gripper toward its pot handle.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp",
+            "object": null,
+            "text": "secure the pot handle with the right gripper.",
+            "previous_text": "secure the pot handle with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "lift",
+            "object": null,
+            "text": "Lift the pot together with the other hand and keep the pot level throughout the lift.",
+            "previous_text": "lift the pot together with the other hand and keep it stable.",
+            "definition_pending": [
+              "level criterion fixed from representative measurements"
+            ]
+          }
+        ]
+      },
+      "mirrored": {
+        "goal": "Lift the pot together, keeping it level throughout the lift.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "approach",
+            "object": null,
+            "text": "move the left gripper toward its pot handle.",
+            "previous_text": "move the left gripper toward its pot handle.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp",
+            "object": null,
+            "text": "secure the pot handle with the left gripper.",
+            "previous_text": "secure the pot handle with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "lift",
+            "object": null,
+            "text": "Lift the pot together with the other hand and keep the pot level throughout the lift.",
+            "previous_text": "lift the pot together with the other hand and keep it stable.",
+            "definition_pending": [
+              "level criterion fixed from representative measurements"
+            ]
+          },
+          {
+            "arm": "right",
+            "step_id": "approach",
+            "object": null,
+            "text": "move the right gripper toward its pot handle.",
+            "previous_text": "move the right gripper toward its pot handle.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp",
+            "object": null,
+            "text": "secure the pot handle with the right gripper.",
+            "previous_text": "secure the pot handle with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "lift",
+            "object": null,
+            "text": "Lift the pot together with the other hand and keep the pot level throughout the lift.",
+            "previous_text": "lift the pot together with the other hand and keep it stable.",
+            "definition_pending": [
+              "level criterion fixed from representative measurements"
+            ]
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "maintain the right grasp and wait until both hands are ready to lift.",
+            "previous_text": "maintain the right grasp and wait until both hands are ready to lift.",
+            "definition_pending": []
+          }
+        ]
+      }
+    },
+    "grab_roller": {
+      "main": {
+        "goal": "Lift the roller together, keeping its long axis level throughout the lift.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "approach_roller",
+            "object": "roller",
+            "text": "move the left gripper toward the left end of the roller.",
+            "previous_text": "move the left gripper toward the left end of the roller.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_roller",
+            "object": "roller",
+            "text": "grasp the left end of the roller.",
+            "previous_text": "grasp the left end of the roller.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "lift_roller",
+            "object": "roller",
+            "text": "Lift the roller together with the other hand and keep its long axis level throughout the lift.",
+            "previous_text": "lift the roller together with the other hand.",
+            "definition_pending": [
+              "level criterion fixed from representative measurements"
+            ]
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "keep the roller supported and wait for the other hand to grasp its end.",
+            "previous_text": "keep the roller supported and wait for the other hand to grasp its end.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_roller",
+            "object": null,
+            "text": "move the left gripper toward the left end of the roller.",
+            "previous_text": "move the left gripper toward the left end of the roller.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_roller",
+            "object": null,
+            "text": "grasp the left end of the roller.",
+            "previous_text": "grasp the left end of the roller.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "lift_roller",
+            "object": null,
+            "text": "Lift the roller together with the other hand and keep its long axis level throughout the lift.",
+            "previous_text": "lift the roller together with the other hand.",
+            "definition_pending": [
+              "level criterion fixed from representative measurements"
+            ]
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_roller",
+            "object": null,
+            "text": "move the right gripper toward the right end of the roller.",
+            "previous_text": "move the right gripper toward the right end of the roller.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_roller",
+            "object": null,
+            "text": "grasp the right end of the roller.",
+            "previous_text": "grasp the right end of the roller.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "lift_roller",
+            "object": null,
+            "text": "Lift the roller together with the other hand and keep its long axis level throughout the lift.",
+            "previous_text": "lift the roller together with the other hand.",
+            "definition_pending": [
+              "level criterion fixed from representative measurements"
+            ]
+          }
+        ]
+      },
+      "mirrored": {
+        "goal": "Lift the roller together, keeping its long axis level throughout the lift.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "approach_roller",
+            "object": null,
+            "text": "move the left gripper toward the left end of the roller.",
+            "previous_text": "move the left gripper toward the left end of the roller.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_roller",
+            "object": null,
+            "text": "grasp the left end of the roller.",
+            "previous_text": "grasp the left end of the roller.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "lift_roller",
+            "object": null,
+            "text": "Lift the roller together with the other hand and keep its long axis level throughout the lift.",
+            "previous_text": "lift the roller together with the other hand.",
+            "definition_pending": [
+              "level criterion fixed from representative measurements"
+            ]
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_roller",
+            "object": null,
+            "text": "move the right gripper toward the right end of the roller.",
+            "previous_text": "move the right gripper toward the right end of the roller.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_roller",
+            "object": null,
+            "text": "grasp the right end of the roller.",
+            "previous_text": "grasp the right end of the roller.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "lift_roller",
+            "object": null,
+            "text": "Lift the roller together with the other hand and keep its long axis level throughout the lift.",
+            "previous_text": "lift the roller together with the other hand.",
+            "definition_pending": [
+              "level criterion fixed from representative measurements"
+            ]
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "keep the roller supported and wait for the other hand to grasp its end.",
+            "previous_text": "keep the roller supported and wait for the other hand to grasp its end.",
+            "definition_pending": []
+          }
+        ]
+      }
+    },
+    "handover_block": {
+      "main": {
+        "goal": "Transfer the block from the giving hand to the receiving hand, then place and release it on the target.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "approach_block",
+            "object": "block",
+            "text": "move the left gripper toward the block.",
+            "previous_text": "move the left gripper toward the block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_block",
+            "object": "block",
+            "text": "grasp the block with the left gripper.",
+            "previous_text": "grasp the block with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "raise_block",
+            "object": "block",
+            "text": "raise the block clear of the table.",
+            "previous_text": "raise the block clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "present_block",
+            "object": "block",
+            "text": "present the free end of the block to the other hand.",
+            "previous_text": "present the free end of the block to the other hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "Hold the block steady until the receiving hand has a secure grasp.",
+            "previous_text": "hold the block steady and wait for the other hand to grasp it.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_block",
+            "object": "block",
+            "text": "Release the block only after the receiving hand has secured its grasp.",
+            "previous_text": "release the block to the other hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw",
+            "object": "block",
+            "text": "withdraw the left hand from the transferred block.",
+            "previous_text": "withdraw the left hand from the transferred block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "hold",
+            "object": null,
+            "text": "keep the left arm in its current position.",
+            "previous_text": "keep the left arm in its current position.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_block",
+            "object": null,
+            "text": "move the left gripper toward the block.",
+            "previous_text": "move the left gripper toward the block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_block",
+            "object": null,
+            "text": "grasp the block with the left gripper.",
+            "previous_text": "grasp the block with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "present_block",
+            "object": null,
+            "text": "present the free end of the block to the other hand.",
+            "previous_text": "present the free end of the block to the other hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "raise_block",
+            "object": null,
+            "text": "raise the block clear of the table.",
+            "previous_text": "raise the block clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_block",
+            "object": null,
+            "text": "Release the block only after the receiving hand has secured its grasp.",
+            "previous_text": "release the block to the other hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw",
+            "object": null,
+            "text": "withdraw the left hand from the transferred block.",
+            "previous_text": "withdraw the left hand from the transferred block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_block",
+            "object": null,
+            "text": "move the right gripper toward the block.",
+            "previous_text": "move the right gripper toward the block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "carry_block",
+            "object": null,
+            "text": "carry the received block toward the target.",
+            "previous_text": "carry the received block toward the target.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "place_block",
+            "object": null,
+            "text": "place the received block on the target.",
+            "previous_text": "place the received block on the target.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "receive_block",
+            "object": null,
+            "text": "grasp the exposed end of the block held by the left hand.",
+            "previous_text": "grasp the exposed end of the block held by the left hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_block",
+            "object": null,
+            "text": "release the received block onto the target.",
+            "previous_text": "release the received block onto the target.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep the hand clear until the other hand presents the supported block within reach.",
+            "previous_text": "keep the right hand clear and wait for the left hand to present the block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait_giver_release",
+            "object": null,
+            "text": "Maintain the receiving grasp until the giving hand has released the block and cleared its path.",
+            "previous_text": "maintain the right block grasp and wait for the left hand to release it.",
+            "definition_pending": []
+          }
+        ]
+      },
+      "mirrored": {
+        "goal": "Transfer the block from the giving hand to the receiving hand, then place and release it on the target.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "approach_block",
+            "object": null,
+            "text": "move the left gripper toward the block.",
+            "previous_text": "move the left gripper toward the block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "carry_block",
+            "object": null,
+            "text": "carry the received block toward the target.",
+            "previous_text": "carry the received block toward the target.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "place_block",
+            "object": null,
+            "text": "place the received block on the target.",
+            "previous_text": "place the received block on the target.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "receive_block",
+            "object": null,
+            "text": "grasp the exposed end of the block held by the right hand.",
+            "previous_text": "grasp the exposed end of the block held by the right hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_block",
+            "object": null,
+            "text": "release the received block onto the target.",
+            "previous_text": "release the received block onto the target.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep the hand clear until the other hand presents the supported block within reach.",
+            "previous_text": "keep the left hand clear and wait for the right hand to present the block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait_giver_release",
+            "object": null,
+            "text": "Maintain the receiving grasp until the giving hand has released the block and cleared its path.",
+            "previous_text": "maintain the left block grasp and wait for the right hand to release it.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_block",
+            "object": null,
+            "text": "move the right gripper toward the block.",
+            "previous_text": "move the right gripper toward the block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_block",
+            "object": null,
+            "text": "grasp the block with the right gripper.",
+            "previous_text": "grasp the block with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "present_block",
+            "object": null,
+            "text": "present the free end of the block to the other hand.",
+            "previous_text": "present the free end of the block to the other hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "raise_block",
+            "object": null,
+            "text": "raise the block clear of the table.",
+            "previous_text": "raise the block clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_block",
+            "object": null,
+            "text": "Release the block only after the receiving hand has secured its grasp.",
+            "previous_text": "release the block to the other hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "Hold the block steady until the receiving hand has a secure grasp.",
+            "previous_text": "hold the block steady and wait for the other hand to grasp it.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw",
+            "object": null,
+            "text": "withdraw the right hand from the transferred block.",
+            "previous_text": "withdraw the right hand from the transferred block.",
+            "definition_pending": []
+          }
+        ]
+      }
+    },
+    "handover_mic": {
+      "main": {
+        "goal": "Transfer the microphone from the giving hand to a secure grasp in the receiving hand.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "approach_microphone",
+            "object": "microphone",
+            "text": "move the left gripper toward the microphone.",
+            "previous_text": "move the left gripper toward the microphone.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_microphone",
+            "object": "microphone",
+            "text": "grasp the microphone with the left gripper.",
+            "previous_text": "grasp the microphone with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "present_microphone",
+            "object": "microphone",
+            "text": "present the microphone for the other hand to grasp.",
+            "previous_text": "present the microphone for the other hand to grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "Hold the microphone steady until the receiving hand has a secure grasp.",
+            "previous_text": "keep the left hand steady and wait for the other hand to complete its handover step.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_microphone",
+            "object": "microphone",
+            "text": "Release the microphone only after the receiving hand has secured its grasp.",
+            "previous_text": "release the microphone to the other hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw",
+            "object": "microphone",
+            "text": "withdraw the left hand from the transferred microphone.",
+            "previous_text": "withdraw the left hand from the transferred microphone.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "hold",
+            "object": null,
+            "text": "keep the left arm in its current position.",
+            "previous_text": "keep the left arm in its current position.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_microphone",
+            "object": null,
+            "text": "move the left gripper toward the microphone.",
+            "previous_text": "move the left gripper toward the microphone.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_microphone",
+            "object": null,
+            "text": "grasp the microphone with the left gripper.",
+            "previous_text": "grasp the microphone with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "present_microphone",
+            "object": null,
+            "text": "present the microphone for the other hand to grasp.",
+            "previous_text": "present the microphone for the other hand to grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_microphone",
+            "object": null,
+            "text": "Release the microphone only after the receiving hand has secured its grasp.",
+            "previous_text": "release the microphone to the other hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw",
+            "object": null,
+            "text": "withdraw the left hand from the transferred microphone.",
+            "previous_text": "withdraw the left hand from the transferred microphone.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "receive_microphone",
+            "object": null,
+            "text": "grasp the exposed part of the microphone held by the other hand.",
+            "previous_text": "grasp the exposed part of the microphone held by the other hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "take_microphone",
+            "object": null,
+            "text": "bring the received microphone toward the right side.",
+            "previous_text": "bring the received microphone toward the right side.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep the hand clear until the other hand presents the supported microphone within reach.",
+            "previous_text": "keep the right hand steady and wait for the other hand to complete its handover step.",
+            "definition_pending": []
+          }
+        ]
+      },
+      "mirrored": {
+        "goal": "Transfer the microphone from the giving hand to a secure grasp in the receiving hand.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "receive_microphone",
+            "object": null,
+            "text": "grasp the exposed part of the microphone held by the other hand.",
+            "previous_text": "grasp the exposed part of the microphone held by the other hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "take_microphone",
+            "object": null,
+            "text": "bring the received microphone toward the left side.",
+            "previous_text": "bring the received microphone toward the left side.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep the hand clear until the other hand presents the supported microphone within reach.",
+            "previous_text": "keep the left hand steady and wait for the other hand to complete its handover step.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_microphone",
+            "object": null,
+            "text": "move the right gripper toward the microphone.",
+            "previous_text": "move the right gripper toward the microphone.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_microphone",
+            "object": null,
+            "text": "grasp the microphone with the right gripper.",
+            "previous_text": "grasp the microphone with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "present_microphone",
+            "object": null,
+            "text": "present the microphone for the other hand to grasp.",
+            "previous_text": "present the microphone for the other hand to grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_microphone",
+            "object": null,
+            "text": "Release the microphone only after the receiving hand has secured its grasp.",
+            "previous_text": "release the microphone to the other hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "Hold the microphone steady until the receiving hand has a secure grasp.",
+            "previous_text": "keep the right hand steady and wait for the other hand to complete its handover step.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw",
+            "object": null,
+            "text": "withdraw the right hand from the transferred microphone.",
+            "previous_text": "withdraw the right hand from the transferred microphone.",
+            "definition_pending": []
+          }
+        ]
+      }
+    },
+    "put_bottles_dustbin": {
+      "main": {
+        "goal": "Put all bottles in the dustbin, handing over bottles when needed.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "approach_bottle",
+            "object": "bottle-0",
+            "text": "move the left gripper toward the next bottle.",
+            "previous_text": "move the left gripper toward the next bottle.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_bottle",
+            "object": "bottle-0",
+            "text": "grasp the bottle with the left gripper.",
+            "previous_text": "grasp the bottle with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "raise_bottle",
+            "object": "bottle-0",
+            "text": "raise the bottle clear of the table.",
+            "previous_text": "raise the bottle clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "carry_bottle",
+            "object": "bottle-0",
+            "text": "move the bottle above the dustbin.",
+            "previous_text": "move the bottle above the dustbin.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_bottle",
+            "object": "bottle-0",
+            "text": "release the bottle into the dustbin.",
+            "previous_text": "release the bottle into the dustbin.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw",
+            "object": "bottle-2",
+            "text": "withdraw the left hand to make room for the next bottle.",
+            "previous_text": "withdraw the left hand to make room for the next bottle.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep the hand clear until the other hand presents the next bottle within reach.",
+            "previous_text": "keep the left hand steady and wait for the other hand to complete the bottle handover.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "receive_bottle",
+            "object": "bottle-1",
+            "text": "grasp the exposed part of the bottle held by the other hand.",
+            "previous_text": "grasp the exposed part of the bottle held by the other hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_bottle",
+            "object": null,
+            "text": "move the left gripper toward the next bottle.",
+            "previous_text": "move the left gripper toward the next bottle.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "carry_bottle",
+            "object": null,
+            "text": "move the bottle above the dustbin.",
+            "previous_text": "move the bottle above the dustbin.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_bottle",
+            "object": null,
+            "text": "grasp the bottle with the left gripper.",
+            "previous_text": "grasp the bottle with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "raise_bottle",
+            "object": null,
+            "text": "raise the bottle clear of the table.",
+            "previous_text": "raise the bottle clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "receive_bottle",
+            "object": null,
+            "text": "grasp the exposed part of the bottle held by the other hand.",
+            "previous_text": "grasp the exposed part of the bottle held by the other hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_bottle",
+            "object": null,
+            "text": "release the bottle into the dustbin.",
+            "previous_text": "release the bottle into the dustbin.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw",
+            "object": null,
+            "text": "withdraw the left hand to make room for the next bottle.",
+            "previous_text": "withdraw the left hand to make room for the next bottle.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_bottle",
+            "object": null,
+            "text": "move the right gripper toward the next bottle.",
+            "previous_text": "move the right gripper toward the next bottle.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_bottle",
+            "object": null,
+            "text": "grasp the bottle with the right gripper.",
+            "previous_text": "grasp the bottle with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "present_bottle",
+            "object": null,
+            "text": "present the bottle for the left hand to grasp.",
+            "previous_text": "present the bottle for the left hand to grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "raise_bottle",
+            "object": null,
+            "text": "raise the bottle clear of the table.",
+            "previous_text": "raise the bottle clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_bottle",
+            "object": null,
+            "text": "release the bottle after the left hand securely takes it.",
+            "previous_text": "release the bottle after the left hand securely takes it.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "Hold the bottle steady until the receiving hand has a secure grasp.",
+            "previous_text": "hold the bottle steady and wait for the left hand to receive it.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw",
+            "object": null,
+            "text": "withdraw the right hand to make room for the next bottle.",
+            "previous_text": "withdraw the right hand to make room for the next bottle.",
+            "definition_pending": []
+          }
+        ]
+      },
+      "mirrored": {
+        "goal": "Put all bottles in the dustbin, handing over bottles when needed.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "approach_bottle",
+            "object": null,
+            "text": "move the left gripper toward the next bottle.",
+            "previous_text": "move the left gripper toward the next bottle.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_bottle",
+            "object": null,
+            "text": "grasp the bottle with the left gripper.",
+            "previous_text": "grasp the bottle with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "present_bottle",
+            "object": null,
+            "text": "present the bottle for the right hand to grasp.",
+            "previous_text": "present the bottle for the right hand to grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "raise_bottle",
+            "object": null,
+            "text": "raise the bottle clear of the table.",
+            "previous_text": "raise the bottle clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_bottle",
+            "object": null,
+            "text": "release the bottle after the right hand securely takes it.",
+            "previous_text": "release the bottle after the right hand securely takes it.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "Hold the bottle steady until the receiving hand has a secure grasp.",
+            "previous_text": "hold the bottle steady and wait for the right hand to receive it.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw",
+            "object": null,
+            "text": "withdraw the left hand to make room for the next bottle.",
+            "previous_text": "withdraw the left hand to make room for the next bottle.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_bottle",
+            "object": null,
+            "text": "move the right gripper toward the next bottle.",
+            "previous_text": "move the right gripper toward the next bottle.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "carry_bottle",
+            "object": null,
+            "text": "move the bottle above the dustbin.",
+            "previous_text": "move the bottle above the dustbin.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_bottle",
+            "object": null,
+            "text": "grasp the bottle with the right gripper.",
+            "previous_text": "grasp the bottle with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "raise_bottle",
+            "object": null,
+            "text": "raise the bottle clear of the table.",
+            "previous_text": "raise the bottle clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "receive_bottle",
+            "object": null,
+            "text": "grasp the exposed part of the bottle held by the other hand.",
+            "previous_text": "grasp the exposed part of the bottle held by the other hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_bottle",
+            "object": null,
+            "text": "release the bottle into the dustbin.",
+            "previous_text": "release the bottle into the dustbin.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep the hand clear until the other hand presents the next bottle within reach.",
+            "previous_text": "keep the right hand steady and wait for the other hand to complete the bottle handover.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw",
+            "object": null,
+            "text": "withdraw the right hand to make room for the next bottle.",
+            "previous_text": "withdraw the right hand to make room for the next bottle.",
+            "definition_pending": []
+          }
+        ]
+      }
+    },
+    "stack_blocks_three": {
+      "main": {
+        "goal": "Stack the red, green and blue blocks in that order.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "approach_block",
+            "object": "red block",
+            "text": "move the left gripper toward the red block.",
+            "previous_text": "move the left gripper toward the red block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_block",
+            "object": "red block",
+            "text": "grasp the red block with the left gripper.",
+            "previous_text": "grasp the red block with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "raise_block",
+            "object": "red block",
+            "text": "raise the red block clear of the table.",
+            "previous_text": "raise the red block clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "place_base",
+            "object": "red block",
+            "text": "place the red block at the base of the stack.",
+            "previous_text": "place the red block at the base of the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_block",
+            "object": "red block",
+            "text": "release the red block onto its support.",
+            "previous_text": "release the red block onto its support.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw",
+            "object": "red block",
+            "text": "withdraw the left hand from the stack.",
+            "previous_text": "withdraw the left hand from the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "Wait until the other hand has placed and released the green block and it is seated before placing the next block.",
+            "previous_text": "keep the left hand steady and wait for the other hand to finish placing the supporting block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_block",
+            "object": "blue block",
+            "text": "move the left gripper toward the blue block.",
+            "previous_text": "move the left gripper toward the blue block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_block",
+            "object": "blue block",
+            "text": "grasp the blue block with the left gripper.",
+            "previous_text": "grasp the blue block with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "raise_block",
+            "object": "blue block",
+            "text": "raise the blue block clear of the table.",
+            "previous_text": "raise the blue block clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "stack_block",
+            "object": "blue block",
+            "text": "place the blue block on top of the existing stack.",
+            "previous_text": "place the blue block on top of the existing stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_block",
+            "object": "blue block",
+            "text": "release the blue block onto its support.",
+            "previous_text": "release the blue block onto its support.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait_clearance",
+            "object": null,
+            "text": "keep the left arm still until the other arm clears its path.",
+            "previous_text": "keep the left arm still until the other arm clears its path.",
+            "definition_pending": [
+              "per-task actual clearance exit"
+            ]
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_block",
+            "object": "green block",
+            "text": "move the left gripper toward the green block.",
+            "previous_text": "move the left gripper toward the green block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_block",
+            "object": "green block",
+            "text": "grasp the green block with the left gripper.",
+            "previous_text": "grasp the green block with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "place_base",
+            "object": "green block",
+            "text": "place the red block at the base of the stack.",
+            "previous_text": "place the red block at the base of the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "place_base",
+            "object": "blue block",
+            "text": "place the red block at the base of the stack.",
+            "previous_text": "place the red block at the base of the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "raise_block",
+            "object": "green block",
+            "text": "raise the green block clear of the table.",
+            "previous_text": "raise the green block clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_block",
+            "object": "green block",
+            "text": "release the green block onto its support.",
+            "previous_text": "release the green block onto its support.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "stack_block",
+            "object": "red block",
+            "text": "place the red block on top of the existing stack.",
+            "previous_text": "place the red block on top of the existing stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "stack_block",
+            "object": "green block",
+            "text": "place the green block on top of the existing stack.",
+            "previous_text": "place the green block on top of the existing stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": "red block",
+            "text": "Wait until the other hand has placed and released the green block and it is seated before placing the next block.",
+            "previous_text": "keep the left hand steady and wait for the other hand to finish placing the supporting block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": "green block",
+            "text": "Wait until the other hand has placed and released the green block and it is seated before placing the next block.",
+            "previous_text": "keep the left hand steady and wait for the other hand to finish placing the supporting block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": "blue block",
+            "text": "Wait until the other hand has placed and released the green block and it is seated before placing the next block.",
+            "previous_text": "keep the left hand steady and wait for the other hand to finish placing the supporting block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw",
+            "object": "green block",
+            "text": "withdraw the left hand from the stack.",
+            "previous_text": "withdraw the left hand from the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw",
+            "object": "blue block",
+            "text": "withdraw the left hand from the stack.",
+            "previous_text": "withdraw the left hand from the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_block",
+            "object": "red block",
+            "text": "move the right gripper toward the red block.",
+            "previous_text": "move the right gripper toward the red block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_block",
+            "object": "green block",
+            "text": "move the right gripper toward the green block.",
+            "previous_text": "move the right gripper toward the green block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_block",
+            "object": "blue block",
+            "text": "move the right gripper toward the blue block.",
+            "previous_text": "move the right gripper toward the blue block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_block",
+            "object": "red block",
+            "text": "grasp the red block with the right gripper.",
+            "previous_text": "grasp the red block with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_block",
+            "object": "green block",
+            "text": "grasp the green block with the right gripper.",
+            "previous_text": "grasp the green block with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_block",
+            "object": "blue block",
+            "text": "grasp the blue block with the right gripper.",
+            "previous_text": "grasp the blue block with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "raise_block",
+            "object": "red block",
+            "text": "raise the red block clear of the table.",
+            "previous_text": "raise the red block clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "raise_block",
+            "object": "green block",
+            "text": "raise the green block clear of the table.",
+            "previous_text": "raise the green block clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "raise_block",
+            "object": "blue block",
+            "text": "raise the blue block clear of the table.",
+            "previous_text": "raise the blue block clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_block",
+            "object": "red block",
+            "text": "release the red block onto its support.",
+            "previous_text": "release the red block onto its support.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_block",
+            "object": "green block",
+            "text": "release the green block onto its support.",
+            "previous_text": "release the green block onto its support.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_block",
+            "object": "blue block",
+            "text": "release the blue block onto its support.",
+            "previous_text": "release the blue block onto its support.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "stack_block",
+            "object": "red block",
+            "text": "place the red block on top of the existing stack.",
+            "previous_text": "place the red block on top of the existing stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "stack_block",
+            "object": "green block",
+            "text": "place the green block on top of the existing stack.",
+            "previous_text": "place the green block on top of the existing stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "stack_block",
+            "object": "blue block",
+            "text": "place the blue block on top of the existing stack.",
+            "previous_text": "place the blue block on top of the existing stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw",
+            "object": "red block",
+            "text": "withdraw the right hand from the stack.",
+            "previous_text": "withdraw the right hand from the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw",
+            "object": "green block",
+            "text": "withdraw the right hand from the stack.",
+            "previous_text": "withdraw the right hand from the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw",
+            "object": "blue block",
+            "text": "withdraw the right hand from the stack.",
+            "previous_text": "withdraw the right hand from the stack.",
+            "definition_pending": []
+          }
+        ]
+      },
+      "mirrored": {
+        "goal": "Stack the red, green and blue blocks in that order.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "approach_block",
+            "object": "red block",
+            "text": "move the left gripper toward the red block.",
+            "previous_text": "move the left gripper toward the red block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_block",
+            "object": "green block",
+            "text": "move the left gripper toward the green block.",
+            "previous_text": "move the left gripper toward the green block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_block",
+            "object": "blue block",
+            "text": "move the left gripper toward the blue block.",
+            "previous_text": "move the left gripper toward the blue block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_block",
+            "object": "red block",
+            "text": "grasp the red block with the left gripper.",
+            "previous_text": "grasp the red block with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_block",
+            "object": "green block",
+            "text": "grasp the green block with the left gripper.",
+            "previous_text": "grasp the green block with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_block",
+            "object": "blue block",
+            "text": "grasp the blue block with the left gripper.",
+            "previous_text": "grasp the blue block with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "raise_block",
+            "object": "red block",
+            "text": "raise the red block clear of the table.",
+            "previous_text": "raise the red block clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "raise_block",
+            "object": "green block",
+            "text": "raise the green block clear of the table.",
+            "previous_text": "raise the green block clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "raise_block",
+            "object": "blue block",
+            "text": "raise the blue block clear of the table.",
+            "previous_text": "raise the blue block clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_block",
+            "object": "red block",
+            "text": "release the red block onto its support.",
+            "previous_text": "release the red block onto its support.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_block",
+            "object": "green block",
+            "text": "release the green block onto its support.",
+            "previous_text": "release the green block onto its support.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_block",
+            "object": "blue block",
+            "text": "release the blue block onto its support.",
+            "previous_text": "release the blue block onto its support.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "stack_block",
+            "object": "red block",
+            "text": "place the red block on top of the existing stack.",
+            "previous_text": "place the red block on top of the existing stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "stack_block",
+            "object": "green block",
+            "text": "place the green block on top of the existing stack.",
+            "previous_text": "place the green block on top of the existing stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "stack_block",
+            "object": "blue block",
+            "text": "place the blue block on top of the existing stack.",
+            "previous_text": "place the blue block on top of the existing stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw",
+            "object": "red block",
+            "text": "withdraw the left hand from the stack.",
+            "previous_text": "withdraw the left hand from the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw",
+            "object": "green block",
+            "text": "withdraw the left hand from the stack.",
+            "previous_text": "withdraw the left hand from the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw",
+            "object": "blue block",
+            "text": "withdraw the left hand from the stack.",
+            "previous_text": "withdraw the left hand from the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_block",
+            "object": "red block",
+            "text": "move the right gripper toward the red block.",
+            "previous_text": "move the right gripper toward the red block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_block",
+            "object": "green block",
+            "text": "move the right gripper toward the green block.",
+            "previous_text": "move the right gripper toward the green block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_block",
+            "object": "blue block",
+            "text": "move the right gripper toward the blue block.",
+            "previous_text": "move the right gripper toward the blue block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_block",
+            "object": "red block",
+            "text": "grasp the red block with the right gripper.",
+            "previous_text": "grasp the red block with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_block",
+            "object": "green block",
+            "text": "grasp the green block with the right gripper.",
+            "previous_text": "grasp the green block with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_block",
+            "object": "blue block",
+            "text": "grasp the blue block with the right gripper.",
+            "previous_text": "grasp the blue block with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "place_base",
+            "object": "red block",
+            "text": "place the red block at the base of the stack.",
+            "previous_text": "place the red block at the base of the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "place_base",
+            "object": "green block",
+            "text": "place the red block at the base of the stack.",
+            "previous_text": "place the red block at the base of the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "place_base",
+            "object": "blue block",
+            "text": "place the red block at the base of the stack.",
+            "previous_text": "place the red block at the base of the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "raise_block",
+            "object": "red block",
+            "text": "raise the red block clear of the table.",
+            "previous_text": "raise the red block clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "raise_block",
+            "object": "green block",
+            "text": "raise the green block clear of the table.",
+            "previous_text": "raise the green block clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "raise_block",
+            "object": "blue block",
+            "text": "raise the blue block clear of the table.",
+            "previous_text": "raise the blue block clear of the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_block",
+            "object": "red block",
+            "text": "release the red block onto its support.",
+            "previous_text": "release the red block onto its support.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_block",
+            "object": "green block",
+            "text": "release the green block onto its support.",
+            "previous_text": "release the green block onto its support.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_block",
+            "object": "blue block",
+            "text": "release the blue block onto its support.",
+            "previous_text": "release the blue block onto its support.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "stack_block",
+            "object": "red block",
+            "text": "place the red block on top of the existing stack.",
+            "previous_text": "place the red block on top of the existing stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "stack_block",
+            "object": "green block",
+            "text": "place the green block on top of the existing stack.",
+            "previous_text": "place the green block on top of the existing stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "stack_block",
+            "object": "blue block",
+            "text": "place the blue block on top of the existing stack.",
+            "previous_text": "place the blue block on top of the existing stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": "red block",
+            "text": "Wait until the other hand has placed and released the green block and it is seated before placing the next block.",
+            "previous_text": "keep the right hand steady and wait for the other hand to finish placing the supporting block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": "green block",
+            "text": "Wait until the other hand has placed and released the green block and it is seated before placing the next block.",
+            "previous_text": "keep the right hand steady and wait for the other hand to finish placing the supporting block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": "blue block",
+            "text": "Wait until the other hand has placed and released the green block and it is seated before placing the next block.",
+            "previous_text": "keep the right hand steady and wait for the other hand to finish placing the supporting block.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw",
+            "object": "red block",
+            "text": "withdraw the right hand from the stack.",
+            "previous_text": "withdraw the right hand from the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw",
+            "object": "green block",
+            "text": "withdraw the right hand from the stack.",
+            "previous_text": "withdraw the right hand from the stack.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw",
+            "object": "blue block",
+            "text": "withdraw the right hand from the stack.",
+            "previous_text": "withdraw the right hand from the stack.",
+            "definition_pending": []
+          }
+        ]
+      }
+    },
+    "place_object_basket": {
+      "main": {
+        "goal": "Place and release the object inside the basket, then lift the loaded basket.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "wait_object_placement",
+            "object": null,
+            "text": "Keep the hand clear until the object is inside the basket and the placing hand has released it.",
+            "previous_text": "keep the left hand clear until the right hand releases the object inside the basket.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_basket",
+            "object": "basket",
+            "text": "move the left gripper toward the basket handle.",
+            "previous_text": "move the left gripper toward the basket handle.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait_clearance",
+            "object": null,
+            "text": "keep the left arm still until the other arm clears its path.",
+            "previous_text": "keep the left arm still until the other arm clears its path.",
+            "definition_pending": [
+              "per-task actual clearance exit"
+            ]
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_basket",
+            "object": "basket",
+            "text": "grasp the basket with the left gripper.",
+            "previous_text": "grasp the basket with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "lift_basket",
+            "object": "basket",
+            "text": "Lift the loaded basket after the object is inside and the placing hand has released it.",
+            "previous_text": "lift the basket containing the object.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_basket",
+            "object": null,
+            "text": "move the left gripper toward the basket handle.",
+            "previous_text": "move the left gripper toward the basket handle.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_basket",
+            "object": null,
+            "text": "grasp the basket with the left gripper.",
+            "previous_text": "grasp the basket with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "lift_basket",
+            "object": null,
+            "text": "Lift the loaded basket after the object is inside and the placing hand has released it.",
+            "previous_text": "lift the basket containing the object.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "carry_object",
+            "object": null,
+            "text": "carry the object above the basket while retaining the grasp.",
+            "previous_text": "carry the object above the basket while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_object",
+            "object": null,
+            "text": "grasp the object with the right gripper.",
+            "previous_text": "grasp the object with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "place_object",
+            "object": null,
+            "text": "lower the object into the basket resting stably on the table.",
+            "previous_text": "lower the object into the basket resting stably on the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_object",
+            "object": null,
+            "text": "release the object inside the basket.",
+            "previous_text": "release the object inside the basket.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw",
+            "object": null,
+            "text": "withdraw the right hand from the basket opening.",
+            "previous_text": "withdraw the right hand from the basket opening.",
+            "definition_pending": []
+          }
+        ]
+      },
+      "mirrored": {
+        "goal": "Place and release the object inside the basket, then lift the loaded basket.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "carry_object",
+            "object": null,
+            "text": "carry the object above the basket while retaining the grasp.",
+            "previous_text": "carry the object above the basket while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_object",
+            "object": null,
+            "text": "grasp the object with the left gripper.",
+            "previous_text": "grasp the object with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "place_object",
+            "object": null,
+            "text": "lower the object into the basket resting stably on the table.",
+            "previous_text": "lower the object into the basket resting stably on the table.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_object",
+            "object": null,
+            "text": "release the object inside the basket.",
+            "previous_text": "release the object inside the basket.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw",
+            "object": null,
+            "text": "withdraw the left hand from the basket opening.",
+            "previous_text": "withdraw the left hand from the basket opening.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_basket",
+            "object": null,
+            "text": "move the right gripper toward the basket handle.",
+            "previous_text": "move the right gripper toward the basket handle.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_basket",
+            "object": null,
+            "text": "grasp the basket with the right gripper.",
+            "previous_text": "grasp the basket with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "lift_basket",
+            "object": null,
+            "text": "Lift the loaded basket after the object is inside and the placing hand has released it.",
+            "previous_text": "lift the basket containing the object.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait_object_placement",
+            "object": null,
+            "text": "Keep the hand clear until the object is inside the basket and the placing hand has released it.",
+            "previous_text": "keep the right hand clear until the left hand releases the object inside the basket.",
+            "definition_pending": []
+          }
+        ]
+      }
+    },
+    "hanging_mug": {
+      "main": {
+        "goal": "Transfer the mug between the hands in the air, then hang and release it so the rack supports it.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep the receiving hand clear until the giving hand presents and steadies the mug within reach.",
+            "previous_text": "keep the left hand clear and wait for the right hand to present the mug.",
+            "definition_pending": [
+              "verify a safe withdraw exit"
+            ]
+          },
+          {
+            "arm": "left",
+            "step_id": "receive_mug",
+            "object": "mug",
+            "text": "grasp the exposed surface of the mug while the right hand still supports it.",
+            "previous_text": "grasp the exposed surface of the mug while the right hand still supports it.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait_giver_release",
+            "object": "mug",
+            "text": "Maintain the receiving mug grasp until the giving hand has released and withdrawn far enough for the next carry motion to be safe.",
+            "previous_text": "maintain the left mug grasp and wait for the right hand to release and withdraw.",
+            "definition_pending": [
+              "verify a safe withdraw exit"
+            ]
+          },
+          {
+            "arm": "left",
+            "step_id": "carry_mug",
+            "object": "mug",
+            "text": "carry the received mug toward the rack while retaining the grasp.",
+            "previous_text": "carry the received mug toward the rack while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "hang_mug",
+            "object": "mug",
+            "text": "Seat the mug handle on the rack hook while retaining the grasp.",
+            "previous_text": "place the mug onto the rack hook.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_mug",
+            "object": "mug",
+            "text": "Once the mug handle is seated on the rack hook, release the mug and leave it supported by the rack.",
+            "previous_text": "release the mug after the rack supports it.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "hold",
+            "object": null,
+            "text": "keep the left arm in its current position.",
+            "previous_text": "keep the left arm in its current position.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "carry_mug",
+            "object": null,
+            "text": "carry the received mug toward the rack while retaining the grasp.",
+            "previous_text": "carry the received mug toward the rack while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "hang_mug",
+            "object": null,
+            "text": "Seat the mug handle on the rack hook while retaining the grasp.",
+            "previous_text": "place the mug onto the rack hook.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "receive_mug",
+            "object": null,
+            "text": "grasp the exposed surface of the mug while the right hand still supports it.",
+            "previous_text": "grasp the exposed surface of the mug while the right hand still supports it.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_mug",
+            "object": null,
+            "text": "Once the mug handle is seated on the rack hook, release the mug and leave it supported by the rack.",
+            "previous_text": "release the mug after the rack supports it.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait_giver_release",
+            "object": null,
+            "text": "Maintain the receiving mug grasp until the giving hand has released and withdrawn far enough for the next carry motion to be safe.",
+            "previous_text": "maintain the left mug grasp and wait for the right hand to release and withdraw.",
+            "definition_pending": [
+              "verify a safe withdraw exit"
+            ]
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_mug",
+            "object": null,
+            "text": "grasp the mug with the right gripper.",
+            "previous_text": "grasp the mug with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "lift_mug",
+            "object": null,
+            "text": "lift the mug clear of the table with the right gripper.",
+            "previous_text": "lift the mug clear of the table with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "present_mug",
+            "object": null,
+            "text": "present the mug in the air with an exposed surface for the left gripper.",
+            "previous_text": "present the mug in the air with an exposed surface for the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_mug",
+            "object": null,
+            "text": "release the mug after the left hand securely takes its load.",
+            "previous_text": "release the mug after the left hand securely takes its load.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "Hold the mug steady until the receiving hand has a secure grasp.",
+            "previous_text": "hold the mug steady and wait for the left hand to secure its grasp.",
+            "definition_pending": [
+              "verify a safe withdraw exit"
+            ]
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw",
+            "object": null,
+            "text": "withdraw the right hand from the mug held by the left hand.",
+            "previous_text": "withdraw the right hand from the mug held by the left hand.",
+            "definition_pending": []
+          }
+        ]
+      },
+      "mirrored": {
+        "goal": "Transfer the mug between the hands in the air, then hang and release it so the rack supports it.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "grasp_mug",
+            "object": null,
+            "text": "grasp the mug with the left gripper.",
+            "previous_text": "grasp the mug with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "lift_mug",
+            "object": null,
+            "text": "lift the mug clear of the table with the left gripper.",
+            "previous_text": "lift the mug clear of the table with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "present_mug",
+            "object": null,
+            "text": "present the mug in the air with an exposed surface for the right gripper.",
+            "previous_text": "present the mug in the air with an exposed surface for the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_mug",
+            "object": null,
+            "text": "release the mug after the right hand securely takes its load.",
+            "previous_text": "release the mug after the right hand securely takes its load.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "Hold the mug steady until the receiving hand has a secure grasp.",
+            "previous_text": "hold the mug steady and wait for the right hand to secure its grasp.",
+            "definition_pending": [
+              "verify a safe withdraw exit"
+            ]
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw",
+            "object": null,
+            "text": "withdraw the left hand from the mug held by the right hand.",
+            "previous_text": "withdraw the left hand from the mug held by the right hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "carry_mug",
+            "object": null,
+            "text": "carry the received mug toward the rack while retaining the grasp.",
+            "previous_text": "carry the received mug toward the rack while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "hang_mug",
+            "object": null,
+            "text": "Seat the mug handle on the rack hook while retaining the grasp.",
+            "previous_text": "place the mug onto the rack hook.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "receive_mug",
+            "object": null,
+            "text": "grasp the exposed surface of the mug while the left hand still supports it.",
+            "previous_text": "grasp the exposed surface of the mug while the left hand still supports it.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_mug",
+            "object": null,
+            "text": "Once the mug handle is seated on the rack hook, release the mug and leave it supported by the rack.",
+            "previous_text": "release the mug after the rack supports it.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep the receiving hand clear until the giving hand presents and steadies the mug within reach.",
+            "previous_text": "keep the right hand clear and wait for the left hand to present the mug.",
+            "definition_pending": [
+              "verify a safe withdraw exit"
+            ]
+          },
+          {
+            "arm": "right",
+            "step_id": "wait_giver_release",
+            "object": null,
+            "text": "Maintain the receiving mug grasp until the giving hand has released and withdrawn far enough for the next carry motion to be safe.",
+            "previous_text": "maintain the right mug grasp and wait for the left hand to release and withdraw.",
+            "definition_pending": [
+              "verify a safe withdraw exit"
+            ]
+          }
+        ]
+      }
+    },
+    "fabrica_beam": {
+      "main": {
+        "goal": "Assemble the designated first column and its matching cap, maintaining base support throughout insertion.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "approach_part6",
+            "object": "6",
+            "text": "move the left gripper toward the base.",
+            "previous_text": "move the left gripper toward the base.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_part6",
+            "object": "6",
+            "text": "grasp the base with the left gripper.",
+            "previous_text": "grasp the base with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "support_part6",
+            "object": "6",
+            "text": "Maintain a secure support grasp on the base while the other hand performs the selected insertion.",
+            "previous_text": "grasp and stabilize the base with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": "6",
+            "text": "Keep supporting the base until the other hand has inserted and released the first column and matching cap and the selected assembly is stable.",
+            "previous_text": "maintain the current support grasp and wait for the other hand to complete its assembly step.",
+            "definition_pending": [
+              "verify the actual support / release / stable exit"
+            ]
+          },
+          {
+            "arm": "left",
+            "step_id": "hold",
+            "object": null,
+            "text": "keep the left arm in its current position.",
+            "previous_text": "keep the left arm in its current position.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_part6",
+            "object": null,
+            "text": "move the left gripper toward the base.",
+            "previous_text": "move the left gripper toward the base.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_part6",
+            "object": null,
+            "text": "grasp the base with the left gripper.",
+            "previous_text": "grasp the base with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "support_part6",
+            "object": null,
+            "text": "Maintain a secure support grasp on the base while the other hand performs the selected insertion.",
+            "previous_text": "grasp and stabilize the base with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep supporting the base until the other hand has inserted and released the first column and matching cap and the selected assembly is stable.",
+            "previous_text": "maintain the current support grasp and wait for the other hand to complete its assembly step.",
+            "definition_pending": [
+              "verify the actual support / release / stable exit"
+            ]
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_part1",
+            "object": null,
+            "text": "move the right gripper toward the matching cap.",
+            "previous_text": "move the right gripper toward the right post cap.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_part3",
+            "object": null,
+            "text": "move the right gripper toward the designated first column.",
+            "previous_text": "move the right gripper toward the right post.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "carry_part1",
+            "object": null,
+            "text": "carry the matching cap toward its mating part while retaining the grasp.",
+            "previous_text": "carry the right post cap toward its mating part while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "carry_part3",
+            "object": null,
+            "text": "carry the designated first column toward its mating part while retaining the grasp.",
+            "previous_text": "carry the right post toward its mating part while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_part1",
+            "object": null,
+            "text": "grasp the matching cap with the right gripper.",
+            "previous_text": "grasp the right post cap with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_part3",
+            "object": null,
+            "text": "grasp the designated first column with the right gripper.",
+            "previous_text": "grasp the right post with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "hold",
+            "object": null,
+            "text": "keep the right arm in its current position.",
+            "previous_text": "keep the right arm in its current position.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "insert_part1",
+            "object": null,
+            "text": "insert the matching cap into its mating part while retaining alignment.",
+            "previous_text": "insert the right post cap into its mating part while retaining alignment.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "insert_part3",
+            "object": null,
+            "text": "insert the designated first column into its mating part while retaining alignment.",
+            "previous_text": "insert the right post into its mating part while retaining alignment.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "lift_part1",
+            "object": null,
+            "text": "lift the matching cap clear of the table while retaining the grasp.",
+            "previous_text": "lift the right post cap clear of the table while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "lift_part3",
+            "object": null,
+            "text": "lift the designated first column clear of the table while retaining the grasp.",
+            "previous_text": "lift the right post clear of the table while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_part1",
+            "object": null,
+            "text": "Release the seated matching cap, leaving it supported by the assembly.",
+            "previous_text": "release the right post cap and withdraw the right hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_part3",
+            "object": null,
+            "text": "Release the seated column, leaving it supported by the assembly.",
+            "previous_text": "release the right post and withdraw the right hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep the hand clear until the other hand has a stable support grasp on the base before starting pickup.",
+            "previous_text": "maintain the current support grasp and wait for the other hand to complete its assembly step.",
+            "definition_pending": [
+              "verify the actual support / release / stable exit"
+            ]
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw_part1",
+            "object": null,
+            "text": "withdraw the right hand from the matching cap.",
+            "previous_text": "withdraw the right hand from the right post cap.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw_part3",
+            "object": null,
+            "text": "withdraw the right hand from the designated first column.",
+            "previous_text": "withdraw the right hand from the right post.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_support_part6",
+            "object": "6",
+            "text": "After the column and cap are seated, release the base.",
+            "previous_text": null,
+            "definition_pending": [],
+            "amendment": "Native verified LEFT release/withdraw is before RIGHT cap release and terminal quiet, not an operation after the selected task goal."
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw_part6",
+            "object": "6",
+            "text": "Withdraw your hand from the assembled column and cap.",
+            "previous_text": null,
+            "definition_pending": [],
+            "amendment": "Native verified LEFT release/withdraw is before RIGHT cap release and terminal quiet, not an operation after the selected task goal."
+          }
+        ]
+      },
+      "mirrored": {
+        "goal": "Assemble the designated first column and its matching cap, maintaining base support throughout insertion.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "approach_part0",
+            "object": null,
+            "text": "move the left gripper toward the matching cap.",
+            "previous_text": "move the left gripper toward the left post cap.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_part2",
+            "object": null,
+            "text": "move the left gripper toward the designated first column.",
+            "previous_text": "move the left gripper toward the left post.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "carry_part0",
+            "object": null,
+            "text": "carry the matching cap toward its mating part while retaining the grasp.",
+            "previous_text": "carry the left post cap toward its mating part while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "carry_part2",
+            "object": null,
+            "text": "carry the designated first column toward its mating part while retaining the grasp.",
+            "previous_text": "carry the left post toward its mating part while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_part0",
+            "object": null,
+            "text": "grasp the matching cap with the left gripper.",
+            "previous_text": "grasp the left post cap with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_part2",
+            "object": null,
+            "text": "grasp the designated first column with the left gripper.",
+            "previous_text": "grasp the left post with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "hold",
+            "object": null,
+            "text": "keep the left arm in its current position.",
+            "previous_text": "keep the left arm in its current position.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "insert_part0",
+            "object": null,
+            "text": "insert the matching cap into its mating part while retaining alignment.",
+            "previous_text": "insert the left post cap into its mating part while retaining alignment.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "insert_part2",
+            "object": null,
+            "text": "insert the designated first column into its mating part while retaining alignment.",
+            "previous_text": "insert the left post into its mating part while retaining alignment.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "lift_part0",
+            "object": null,
+            "text": "lift the matching cap clear of the table while retaining the grasp.",
+            "previous_text": "lift the left post cap clear of the table while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "lift_part2",
+            "object": null,
+            "text": "lift the designated first column clear of the table while retaining the grasp.",
+            "previous_text": "lift the left post clear of the table while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_part0",
+            "object": null,
+            "text": "Release the seated matching cap, leaving it supported by the assembly.",
+            "previous_text": "release the left post cap and withdraw the left hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_part2",
+            "object": null,
+            "text": "Release the seated column, leaving it supported by the assembly.",
+            "previous_text": "release the left post and withdraw the left hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep the hand clear until the other hand has a stable support grasp on the base before starting pickup.",
+            "previous_text": "maintain the current support grasp and wait for the other hand to complete its assembly step.",
+            "definition_pending": [
+              "verify the actual support / release / stable exit"
+            ]
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw_part0",
+            "object": null,
+            "text": "withdraw the left hand from the matching cap.",
+            "previous_text": "withdraw the left hand from the left post cap.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw_part2",
+            "object": null,
+            "text": "withdraw the left hand from the designated first column.",
+            "previous_text": "withdraw the left hand from the left post.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_part6",
+            "object": null,
+            "text": "move the right gripper toward the base.",
+            "previous_text": "move the right gripper toward the base.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_part6",
+            "object": null,
+            "text": "grasp the base with the right gripper.",
+            "previous_text": "grasp the base with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "hold",
+            "object": null,
+            "text": "keep the right arm in its current position.",
+            "previous_text": "keep the right arm in its current position.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "support_part6",
+            "object": null,
+            "text": "Maintain a secure support grasp on the base while the other hand performs the selected insertion.",
+            "previous_text": "grasp and stabilize the base with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep supporting the base until the other hand has inserted and released the first column and matching cap and the selected assembly is stable.",
+            "previous_text": "maintain the current support grasp and wait for the other hand to complete its assembly step.",
+            "definition_pending": [
+              "verify the actual support / release / stable exit"
+            ]
+          }
+        ]
+      }
+    },
+    "fabrica_plumbers_block": {
+      "main": {
+        "goal": "Assemble the designated first tube into the base, with one hand maintaining stable base support while the other inserts and releases the tube.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "hold",
+            "object": null,
+            "text": "keep the left arm in its current position.",
+            "previous_text": "keep the left arm in its current position.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_tube0",
+            "object": "0",
+            "text": "move the left gripper toward the tube.",
+            "previous_text": "move the left gripper toward the tube.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_tube0",
+            "object": "0",
+            "text": "grasp the tube with the left gripper.",
+            "previous_text": "grasp the tube with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "carry_tube0",
+            "object": "0",
+            "text": "carry the tube toward its mating part while retaining the grasp.",
+            "previous_text": "carry the tube toward its mating part while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "insert_tube0",
+            "object": "0",
+            "text": "insert the tube into its mating part while retaining alignment.",
+            "previous_text": "insert the tube into its mating part while retaining alignment.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_tube0",
+            "object": "0",
+            "text": "Release the seated designated first tube, leaving it supported by the assembly.",
+            "previous_text": "release the tube and withdraw the left hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw_tube0",
+            "object": "0",
+            "text": "withdraw the left hand from the tube.",
+            "previous_text": "withdraw the left hand from the tube.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_tube0",
+            "object": null,
+            "text": "move the left gripper toward the tube.",
+            "previous_text": "move the left gripper toward the tube.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "carry_tube0",
+            "object": null,
+            "text": "carry the tube toward its mating part while retaining the grasp.",
+            "previous_text": "carry the tube toward its mating part while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_tube0",
+            "object": null,
+            "text": "grasp the tube with the left gripper.",
+            "previous_text": "grasp the tube with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "insert_tube0",
+            "object": null,
+            "text": "insert the tube into its mating part while retaining alignment.",
+            "previous_text": "insert the tube into its mating part while retaining alignment.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_tube0",
+            "object": null,
+            "text": "Release the seated designated first tube, leaving it supported by the assembly.",
+            "previous_text": "release the tube and withdraw the left hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep the hand clear until the other hand has a stable support grasp on the base before starting pickup.",
+            "previous_text": "maintain the current support grasp and wait for the other hand to complete its assembly step.",
+            "definition_pending": [
+              "verify the actual support / release / stable exit"
+            ]
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw_tube0",
+            "object": null,
+            "text": "withdraw the left hand from the tube.",
+            "previous_text": "withdraw the left hand from the tube.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_base2",
+            "object": null,
+            "text": "move the right gripper toward the base.",
+            "previous_text": "move the right gripper toward the base.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_base2",
+            "object": null,
+            "text": "grasp the base with the right gripper.",
+            "previous_text": "grasp the base with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep supporting the base until the other hand has inserted and released the designated first tube and the selected assembly is stable.",
+            "previous_text": "maintain the current support grasp and wait for the other hand to complete its assembly step.",
+            "definition_pending": [
+              "verify the actual support / release / stable exit"
+            ]
+          },
+          {
+            "arm": "left",
+            "step_id": "wait_support_ready",
+            "object": "2",
+            "text": "Keep the hand clear until the other hand has a stable support grasp on the base before starting pickup.",
+            "previous_text": null,
+            "definition_pending": [
+              "physical-prefix-checkpoints-v1 representative verification"
+            ]
+          }
+        ]
+      },
+      "mirrored": {
+        "goal": "Assemble the designated first tube into the base, with one hand maintaining stable base support while the other inserts and releases the tube.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "approach_base2",
+            "object": null,
+            "text": "move the left gripper toward the base.",
+            "previous_text": "move the left gripper toward the base.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_base2",
+            "object": null,
+            "text": "grasp the base with the left gripper.",
+            "previous_text": "grasp the base with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep supporting the base until the other hand has inserted and released the designated first tube and the selected assembly is stable.",
+            "previous_text": "maintain the current support grasp and wait for the other hand to complete its assembly step.",
+            "definition_pending": [
+              "verify the actual support / release / stable exit"
+            ]
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_tube0",
+            "object": null,
+            "text": "move the right gripper toward the tube.",
+            "previous_text": "move the right gripper toward the tube.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "carry_tube0",
+            "object": null,
+            "text": "carry the tube toward its mating part while retaining the grasp.",
+            "previous_text": "carry the tube toward its mating part while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_tube0",
+            "object": null,
+            "text": "grasp the tube with the right gripper.",
+            "previous_text": "grasp the tube with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "insert_tube0",
+            "object": null,
+            "text": "insert the tube into its mating part while retaining alignment.",
+            "previous_text": "insert the tube into its mating part while retaining alignment.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_tube0",
+            "object": null,
+            "text": "Release the seated designated first tube, leaving it supported by the assembly.",
+            "previous_text": "release the tube and withdraw the right hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep the hand clear until the other hand has a stable support grasp on the base before starting pickup.",
+            "previous_text": "maintain the current support grasp and wait for the other hand to complete its assembly step.",
+            "definition_pending": [
+              "verify the actual support / release / stable exit"
+            ]
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw_tube0",
+            "object": null,
+            "text": "withdraw the right hand from the tube.",
+            "previous_text": "withdraw the right hand from the tube.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait_support_ready",
+            "object": "2",
+            "text": "Keep the hand clear until the other hand has a stable support grasp on the base before starting pickup.",
+            "previous_text": null,
+            "definition_pending": [
+              "physical-prefix-checkpoints-v1 representative verification"
+            ]
+          }
+        ]
+      }
+    },
+    "fabrica_stool": {
+      "main": {
+        "goal": "Assemble the designated first leg into the seat, with one hand maintaining stable seat support while the other inserts and releases the leg.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "hold",
+            "object": null,
+            "text": "keep the left arm in its current position.",
+            "previous_text": "keep the left arm in its current position.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_1",
+            "object": "1",
+            "text": "move the left gripper toward the designated first leg.",
+            "previous_text": "move the left gripper toward the part 1.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_1",
+            "object": "1",
+            "text": "grasp the designated first leg with the left gripper.",
+            "previous_text": "grasp the part 1 with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "carry_1",
+            "object": "1",
+            "text": "carry the designated first leg toward its mating part while retaining the grasp.",
+            "previous_text": "carry the part 1 toward its mating part while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "insert_1",
+            "object": "1",
+            "text": "insert the designated first leg into its mating part while retaining alignment.",
+            "previous_text": "insert the part 1 into its mating part while retaining alignment.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_1",
+            "object": "1",
+            "text": "Release the seated designated first leg, leaving it supported by the assembly.",
+            "previous_text": "release the part 1 and withdraw the left hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw_1",
+            "object": "1",
+            "text": "withdraw the left hand from the designated first leg.",
+            "previous_text": "withdraw the left hand from the part 1.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "approach_part1",
+            "object": null,
+            "text": "move the left gripper toward the designated first leg.",
+            "previous_text": "move the left gripper toward the part 1.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "carry_part1",
+            "object": null,
+            "text": "carry the designated first leg toward its mating part while retaining the grasp.",
+            "previous_text": "carry the part 1 toward its mating part while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_part1",
+            "object": null,
+            "text": "grasp the designated first leg with the left gripper.",
+            "previous_text": "grasp the part 1 with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "insert_part1",
+            "object": null,
+            "text": "insert the designated first leg into its mating part while retaining alignment.",
+            "previous_text": "insert the part 1 into its mating part while retaining alignment.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "release_part1",
+            "object": null,
+            "text": "Release the seated designated first leg, leaving it supported by the assembly.",
+            "previous_text": "release the part 1 and withdraw the left hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep the hand clear until the other hand has a stable support grasp on the seat before starting pickup.",
+            "previous_text": "maintain the current support grasp and wait for the other hand to complete its assembly step.",
+            "definition_pending": [
+              "verify the actual support / release / stable exit"
+            ]
+          },
+          {
+            "arm": "left",
+            "step_id": "withdraw_part1",
+            "object": null,
+            "text": "withdraw the left hand from the designated first leg.",
+            "previous_text": "withdraw the left hand from the part 1.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_part2",
+            "object": null,
+            "text": "move the right gripper toward the seat.",
+            "previous_text": "move the right gripper toward the seat.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_part2",
+            "object": null,
+            "text": "grasp the seat with the right gripper.",
+            "previous_text": "grasp the seat with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep supporting the seat until the other hand has inserted and released the designated first leg and the selected assembly is stable.",
+            "previous_text": "maintain the current support grasp and wait for the other hand to complete its assembly step.",
+            "definition_pending": [
+              "verify the actual support / release / stable exit"
+            ]
+          },
+          {
+            "arm": "left",
+            "step_id": "wait_support_ready",
+            "object": "2",
+            "text": "Keep the hand clear until the other hand has a stable support grasp on the seat before starting pickup.",
+            "previous_text": null,
+            "definition_pending": [
+              "physical-prefix-checkpoints-v1 representative verification"
+            ]
+          }
+        ]
+      },
+      "mirrored": {
+        "goal": "Assemble the designated first leg into the seat, with one hand maintaining stable seat support while the other inserts and releases the leg.",
+        "subgoals": [
+          {
+            "arm": "left",
+            "step_id": "approach_part2",
+            "object": null,
+            "text": "move the left gripper toward the seat.",
+            "previous_text": "move the left gripper toward the seat.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "grasp_part2",
+            "object": null,
+            "text": "grasp the seat with the left gripper.",
+            "previous_text": "grasp the seat with the left gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "left",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep supporting the seat until the other hand has inserted and released the designated first leg and the selected assembly is stable.",
+            "previous_text": "maintain the current support grasp and wait for the other hand to complete its assembly step.",
+            "definition_pending": [
+              "verify the actual support / release / stable exit"
+            ]
+          },
+          {
+            "arm": "right",
+            "step_id": "approach_part7",
+            "object": null,
+            "text": "move the right gripper toward the designated first leg.",
+            "previous_text": "move the right gripper toward the part 1.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "carry_part7",
+            "object": null,
+            "text": "carry the designated first leg toward its mating part while retaining the grasp.",
+            "previous_text": "carry the part 1 toward its mating part while retaining the grasp.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "grasp_part7",
+            "object": null,
+            "text": "grasp the designated first leg with the right gripper.",
+            "previous_text": "grasp the part 1 with the right gripper.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "insert_part7",
+            "object": null,
+            "text": "insert the designated first leg into its mating part while retaining alignment.",
+            "previous_text": "insert the part 1 into its mating part while retaining alignment.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "release_part7",
+            "object": null,
+            "text": "Release the seated designated first leg, leaving it supported by the assembly.",
+            "previous_text": "release the part 1 and withdraw the right hand.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait",
+            "object": null,
+            "text": "Keep the hand clear until the other hand has a stable support grasp on the seat before starting pickup.",
+            "previous_text": "maintain the current support grasp and wait for the other hand to complete its assembly step.",
+            "definition_pending": [
+              "verify the actual support / release / stable exit"
+            ]
+          },
+          {
+            "arm": "right",
+            "step_id": "withdraw_part7",
+            "object": null,
+            "text": "withdraw the right hand from the designated first leg.",
+            "previous_text": "withdraw the right hand from the part 1.",
+            "definition_pending": []
+          },
+          {
+            "arm": "right",
+            "step_id": "wait_support_ready",
+            "object": "2",
+            "text": "Keep the hand clear until the other hand has a stable support grasp on the seat before starting pickup.",
+            "previous_text": null,
+            "definition_pending": [
+              "physical-prefix-checkpoints-v1 representative verification"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "scope": "new ABC only; legacy and running frozen jobs unchanged",
+  "counts": {
+    "retained_subgoal_rows": 372,
+    "excluded_rows": 230,
+    "rewritten_rows": 119
+  },
+  "goal_rows": 22,
+  "physical_certification_inferred_from_text": false,
+  "post_review_amendments": [
+    {
+      "task": "fabrica_beam",
+      "role": "main",
+      "arm": "left",
+      "steps": [
+        "release_support_part6",
+        "withdraw_part6"
+      ],
+      "reason": "Required before terminal prefix completion in the verified native handoff order; restored after physical fixed-reference2/2PASS.",
+      "evidence": "runs/temporal-gate/20261111-full11/fabrica-prefix-342789--abc-integrated-v1-fabrica_beam-{P0,pause}/result.json"
+    }
+  ]
+}
