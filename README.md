@@ -4,7 +4,7 @@
 
 <p align="center">
 Hyeongmin Lee<sup>1*</sup>, Seonghu Jeon<sup>2,4*</sup>, Sunghwan Hong<sup>3</sup>, Jaeyoon Jung<sup>4</sup>, Suhwan Choi<sup>5</sup>,
-Jin Hyeon Kim<sup>2</sup>, Seungryong Kim<sup>2,6†</sup>, Yunsung Lee<sup>4†</sup>
+Jin Hyeon Kim<sup>2,4</sup>, Seungryong Kim<sup>2,6†</sup>, Yunsung Lee<sup>4†</sup>
 </p>
 
 <p align="center">
