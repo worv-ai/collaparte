@@ -20,11 +20,11 @@
 /* Design tokens follow the COOK-E page (same author): warm paper ground, hairline cards, three corner radii.
    CollaParte keeps its teal accent and Google Sans Flex. */
 :root{
-  --paper:#f9f8f7;
+  --paper:#ffffff;
   --bg:var(--paper);
   --card:#ffffff;
   --plate:#ffffff;
-  --surface:#efedeb;
+  --surface:#f3f2f1;
   --line:#d3cecb;
   --fg:#1b1817;
   --muted:#524b48;
@@ -80,11 +80,11 @@ p,dd{text-wrap:pretty}
 .claim b,.claim em{font-style:normal;font-weight:500;color:var(--accent)}
 .lede{color:var(--muted);max-width:46rem;font-size:var(--t-lead);margin-top:.5rem}
 .lede b{color:var(--accent);font-weight:600}
-.plate{background:var(--plate);border:1px solid var(--line);border-radius:var(--r-m);padding:clamp(.75rem,2vw,1.5rem)}
+.plate{background:var(--plate);border-radius:var(--r-m)}
 .plate img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
 
 /* Top bar: wordmark and the Paper / Code links. The section list lives in the side rail. */
-.site-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.site-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .site-top-in{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;height:56px;max-width:96rem;margin:0 auto;padding-inline:clamp(16px,2.5vw,32px)}
 .site-home{font:700 22px/1 var(--display);letter-spacing:-.02em;color:var(--fg);text-decoration:none}
 .site-home b{color:var(--accent)}
@@ -212,7 +212,7 @@ main>section{padding-block:var(--block)}
 @media (max-width:600px){.mbar span{display:none}}
 .fulltable{margin:1.75rem auto 0;max-width:880px}
 .fulltable summary{cursor:pointer;color:var(--accent);font-weight:600;width:max-content;max-width:100%}
-.tscroll{overflow-x:auto;margin-top:.75rem;background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:.5rem .75rem}
+.tscroll{overflow-x:auto;margin-top:.75rem}
 table.res{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
 table.res th,table.res td{padding:6px 9px;text-align:right;white-space:nowrap}
 table.res th:first-child,table.res td:first-child{text-align:left}
@@ -240,7 +240,7 @@ table.res td.sub{padding-left:22px}
 .roll{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.375rem .875rem;margin-top:1.125rem}
 @media (max-width:640px){.roll{grid-template-columns:minmax(0,1fr)}}
 .roll .clip video,.roll .empty{display:block;width:100%;aspect-ratio:4/3;border-radius:var(--r-m);background:#000;object-fit:cover}
-.roll .empty{background:var(--card);border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;text-align:center;padding:16px}
+.roll .empty{background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;text-align:center;padding:16px}
 .eps{display:flex;align-items:center;gap:.375rem;margin-top:.5rem;flex-wrap:wrap}
 .eps button{font:500 .8125rem/1 var(--body);letter-spacing:0;min-width:26px;height:2rem;padding:0 .75rem;border-radius:var(--r-m);border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 .eps button:hover{color:var(--fg);border-color:currentColor}
@@ -264,8 +264,8 @@ figure.wide{margin-top:1.5rem}
 
 /* BibTeX */
 .bib{position:relative;margin-top:1.125rem}
-.bib pre{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:1rem 1.125rem;overflow-x:auto;font:400 .84rem/1.6 var(--mono);letter-spacing:0}
-.bib .copy{position:absolute;top:.625rem;right:.625rem;background:var(--card)}
+.bib pre{margin:0;background:var(--surface);border-radius:var(--r-m);padding:1rem 1.125rem;overflow-x:auto;font:400 .84rem/1.6 var(--mono);letter-spacing:0}
+.bib .copy{position:absolute;top:.625rem;right:.625rem;background:var(--paper)}
 footer{padding-block:2.25rem 3.5rem;color:var(--muted);font-size:.85rem}
 
 /* Fermata wordmark in headings */
@@ -288,7 +288,7 @@ footer{padding-block:2.25rem 3.5rem;color:var(--muted);font-size:.85rem}
 :root[data-theme="dark"]{--fm-soft:#21464d;--fm-r:#8a93a0;--fm-track:#2a363d}
 .fm{margin-top:1.75rem}
 .fm svg{display:block;width:100%;height:auto;font-family:var(--display)}
-.fm-card{border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:var(--card)}
+.fm-card{border-radius:var(--r-m);overflow:hidden;background:var(--card)}
 .fm-stage{position:relative;overflow:hidden;background:#000;aspect-ratio:16/9;max-width:100%}
 .fm-stage video{display:block;width:100%;height:100%;object-fit:cover;transition:filter .4s,opacity .4s;cursor:pointer}
 .fm.dim .fm-stage video{filter:saturate(.4) brightness(.75);opacity:.55}
@@ -317,7 +317,7 @@ footer{padding-block:2.25rem 3.5rem;color:var(--muted);font-size:.85rem}
 .fm-b.l{left:24%;top:60%}.fm-b.rt{left:77%;top:60%}.fm-b.c{left:50%;top:72%}
 @keyframes fmpop{0%{opacity:0;transform:translate(-50%,6px) scale(.96)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
 .pz{display:inline-flex;gap:3px;margin-right:-2px}.pz i{width:4px;height:.85em;border-radius:1px;background:#fff}
-.fm-card > svg{display:block;width:100%;height:auto;padding:14px 18px 12px;background:var(--card);border-top:1px solid var(--line)}
+.fm-card > svg{display:block;width:100%;height:auto;padding:14px 0 12px;background:var(--card)}
 .fm-card > svg text{font-family:var(--display)}
 .fm-cap{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fm-cap.in{animation:fadein .5s ease both}
