@@ -20,11 +20,11 @@
 /* Design tokens follow the COOK-E page (same author): warm paper ground, hairline cards, three corner radii.
    CollaParte keeps its teal accent and Google Sans Flex. */
 :root{
-  --paper:#f4f2f1;
+  --paper:#f9f8f7;
   --bg:var(--paper);
-  --card:#fbfaf9;
-  --plate:#fbfaf9;
-  --surface:#eae7e5;
+  --card:#ffffff;
+  --plate:#ffffff;
+  --surface:#efedeb;
   --line:#d3cecb;
   --fg:#1b1817;
   --muted:#524b48;
@@ -116,10 +116,12 @@ header h1{font:500 var(--t-sub)/1.3 var(--display);letter-spacing:-.015em;margin
 .authors a{color:inherit;text-decoration:none;transition:color .2s}
 .authors a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .authors sup,.contrib sup{font-size:.68em;color:var(--accent);margin-left:1px}
-.affils{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.875rem 1.875rem;margin:1.125rem auto 0;background:var(--plate);border:1px solid var(--line);border-radius:var(--r-m);padding:.75rem 1.375rem;width:max-content;max-width:100%}
+.affils{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.875rem 1.875rem;margin:1.125rem auto 0;max-width:100%}
 .affil{display:inline-flex;align-items:center;gap:6px}
 .affil sup{font-size:.72rem;color:#524b48}
-.affil img{display:block;height:auto;max-width:100%;mix-blend-mode:multiply}
+.affil img{display:block;height:auto;max-width:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .affils{background:#fff;border-radius:var(--r-m);padding:.75rem 1.375rem}}
+:root[data-theme="dark"] .affils{background:#fff;border-radius:var(--r-m);padding:.75rem 1.375rem}
 .logo-txt{display:inline-block;font-size:.98rem;font-weight:700;color:#1b1817;letter-spacing:-.01em;white-space:nowrap}
 .contrib{color:var(--muted);font-size:var(--t-label);margin-top:.625rem}
 .links{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
@@ -141,14 +143,14 @@ main>section{padding-block:var(--block)}
 .two>*{min-width:0}
 .subhead{margin-top:3.5rem}
 
-/* Data selectors: labelled menus in one wrapping row (COOK-E .fsel). */
-.fsel-row{display:flex;flex-wrap:wrap;align-items:center;gap:.625rem 1rem;margin-top:1.5rem}
-.fsel{display:inline-flex;align-items:center;gap:.5rem;min-width:0;max-width:100%}
-.fsel-k{font:500 .875rem/1 var(--body);letter-spacing:0;color:var(--muted);white-space:nowrap}
-.fsel select{appearance:none;-webkit-appearance:none;min-width:0;max-width:100%;min-height:2.5rem;padding:.5rem 2rem .5rem .75rem;border:1px solid var(--line);border-radius:var(--r-m);background:var(--card) var(--chev) no-repeat right .7rem center;font:500 .875rem/1.2 var(--body);letter-spacing:0;color:var(--fg);cursor:pointer;text-overflow:ellipsis}
-.fsel select:hover{border-color:#b9b2ad}
-.fsel select:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-@media (max-width:640px){.fsel{flex:1 1 100%}.fsel-k{min-width:3.25rem}.fsel select{flex:1 1 auto}}
+/* Data selectors: pills; the selected pill is filled. */
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.pills + .pills{margin-top:.625rem}
+.pills.sub .pill{font-size:.8125rem;padding:.4375rem .8125rem}
+.pill{font:500 .875rem/1.2 var(--body);letter-spacing:0;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.pill:hover{color:var(--fg);border-color:#b9b2ad}
+.pill[aria-selected="true"]{color:var(--paper);background:var(--fg);border-color:var(--fg)}
+.pill:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 
 /* Action buttons and movie chapters: rectangular tabs (COOK-E .sr-tabs); selected is filled. */
 .ctl,.fm-chaps button{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .875rem;border:1px solid var(--line);border-radius:var(--r-m);background:transparent;color:var(--fg);font:500 .875rem/1.2 var(--body);letter-spacing:0;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
@@ -441,13 +443,10 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
     <h2><span class="fermata" tabindex="0" aria-label="Fermata"><span aria-hidden="true"><span class="F"><span class="arc"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M4 23 C 18 0, 82 0, 96 23" vector-effect="non-scaling-stroke"/></svg><b></b></span><i class="stem"></i><i class="top"></i><i class="mid"></i></span>ermata</span></span> on four policies</h2>
     <p class="claim">Simulation success rate (%). The hatched oracle gate uses privileged simulator state.</p>
   </div>
-  <div class="fsel-row">
-    <label class="fsel"><span class="fsel-k">Metric</span>
-      <select id="metric">
-        <option value="long" selected>Pause 8–16 s</option>
-        <option value="mean">Mean over timing shifts</option>
-        <option value="orig">Original timing</option>
-      </select></label>
+  <div class="pills" role="tablist" aria-label="Metric" id="metric">
+    <button class="pill" type="button" role="tab" data-v="long" aria-selected="true">Pause 8–16 s</button>
+    <button class="pill" type="button" role="tab" data-v="mean" aria-selected="false">Mean over timing shifts</button>
+    <button class="pill" type="button" role="tab" data-v="orig" aria-selected="false">Original timing</button>
   </div>
   <div class="mchart" id="chart-sim"></div>
   <details class="fulltable">
@@ -457,16 +456,12 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
 
   <h3 class="subhead">Simulation rollouts</h3>
   <p class="lede">The same scene and pause, with and without Fermata-hold.</p>
-  <div class="fsel-row">
-    <label class="fsel"><span class="fsel-k">Policy</span>
-      <select id="sim-model">
-        <option value="pi05">π0.5</option>
-        <option value="fastwam" selected>FastWAM</option>
-        <option value="vpp2">VPP2</option>
-      </select></label>
-    <label class="fsel"><span class="fsel-k">Task</span>
-      <select id="sim-task"></select></label>
+  <div class="pills" role="tablist" aria-label="Policy" id="sim-model">
+    <button class="pill" type="button" role="tab" data-v="pi05" aria-selected="false">π0.5</button>
+    <button class="pill" type="button" role="tab" data-v="fastwam" aria-selected="true">FastWAM</button>
+    <button class="pill" type="button" role="tab" data-v="vpp2" aria-selected="false">VPP2</button>
   </div>
+  <div class="pills sub" role="tablist" aria-label="Task" id="sim-task"></div>
   <div class="pair sim">
     <div class="clip">
       <div class="cliphead"><span class="dot base"></span><span id="sim-name-b">FastWAM</span><small id="sim-out-b"></small></div>
@@ -486,10 +481,7 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
 
   <details class="fulltable morerolls">
     <summary>π0.5 rollouts on all 10 tasks</summary>
-    <div class="fsel-row">
-      <label class="fsel"><span class="fsel-k">Task</span>
-        <select id="roll-task"></select></label>
-    </div>
+    <div class="pills sub" role="tablist" aria-label="Task" id="roll-task"></div>
     <div class="roll" id="roll"></div>
   </details>
 </div></section>
@@ -524,13 +516,10 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
     <p class="claim">With a teleoperated partner pausing 8 s, Fermata-hold lifts π0.5 from <b>22%</b> to <b>50%</b>.</p>
   </div>
 
-  <div class="fsel-row">
-    <label class="fsel"><span class="fsel-k">Task</span>
-      <select id="real-task">
-        <option value="pot" selected>Lift Pot</option>
-        <option value="mic">Handover Mic</option>
-        <option value="stack">Stack Blocks Three</option>
-      </select></label>
+  <div class="pills" role="tablist" aria-label="Real-world task" id="real-task">
+    <button class="pill" type="button" role="tab" data-v="pot" aria-selected="true">Lift Pot</button>
+    <button class="pill" type="button" role="tab" data-v="mic" aria-selected="false">Handover Mic</button>
+    <button class="pill" type="button" role="tab" data-v="stack" aria-selected="false">Stack Blocks Three</button>
   </div>
   <div class="pair">
     <div class="clip">
@@ -570,6 +559,9 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
 
 <script>
 (function(){
+  function pills(box,v){box.querySelectorAll(".pill").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v?"true":"false"));}
+  function onPill(box,fn){box.addEventListener("click",e=>{const b=e.target.closest(".pill");if(b&&box.contains(b))fn(b.dataset.v);});}
+  window.cpPills={pills,onPill};
   function colChart(el, groups, max, step, legend, note, dec){
     dec=dec||0;
     const ticks=[];for(let v=0;v<=max;v+=step)ticks.push(v);
@@ -611,10 +603,10 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
     const lg=KINDS.map(([c,t])=>`<span><span class="dot b-${c}"></span>${t}</span>`).join("");
     el.innerHTML=`<div class="yaxis" style="height:260px">${y}</div><div class="mplot">${grid}${groups}</div><div class="xlabels">${xl}</div><div class="legend">${lg}</div>`;
     el.classList.remove("play");void el.offsetWidth;el.classList.add("play");
-    metricSel.value=m;
+    pills(metricSel,m);
   }
   const metricSel=document.getElementById("metric");
-  metricSel.addEventListener("change",()=>mChart(metricSel.value));
+  onPill(metricSel,mChart);
   mChart("long");
   (function(){
     const head=`<thead><tr><th>Policy</th><th>Original</th><th>Pause<br>1–2 s</th><th>Pause<br>8–16 s</th><th>Speed<br>0.5×</th><th>Speed<br>1.5×</th><th>Mean over<br>shifts</th><th>Paired<br>success</th></tr></thead>`;
@@ -650,7 +642,7 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
   function restart(){[vb,vo].forEach(v=>{try{v.currentTime=0;}catch(e){}});applyRate();if(playing)withIntro(playBoth);}
   function load(task){
     const c=clips[task];
-    realSel.value=task;
+    pills(realSel,task);
     vb.src=c.base;vo.src=c.ours;
     vb.poster=c.base.replace(".mp4",".jpg");vo.poster=c.ours.replace(".mp4",".jpg");
     document.getElementById("task-note").textContent=c.note;
@@ -659,7 +651,7 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
   function onEnded(){if(vb.ended&&vo.ended)restart();}
   vb.addEventListener("ended",onEnded);vo.addEventListener("ended",onEnded);
   [vb,vo].forEach(v=>v.addEventListener("loadedmetadata",applyRate));
-  realSel.addEventListener("change",()=>load(realSel.value));
+  onPill(realSel,load);
   btnPlay.addEventListener("click",()=>{clearTimeout(introTimer);intros.forEach(el=>el.classList.add("off"));playing?pauseBoth():playBoth();});
   document.getElementById("btn-restart").addEventListener("click",()=>{playing=true;restart();});
   b1.addEventListener("click",()=>{rate=1;applyRate();});
@@ -683,22 +675,22 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
     document.getElementById("tl-label").textContent="R paused "+Math.round(b-a)+" s";
     const tc=document.getElementById("tl-cue");tc.hidden=item.cue_s==null;if(item.cue_s!=null)tc.style.left=(item.cue_s/d*100)+"%";
     document.getElementById("s-note").textContent=item.task+", "+Math.round(b-a)+" s pause, 2× speed";
-    simTask.value=item.task+item.idx;
+    pills(simTask,item.task+item.idx);
     sRate();sPlayBoth();
   }
   const simModel=document.getElementById("sim-model"),simTask=document.getElementById("sim-task");
   let simItems=[];
   function sFamily(f){
-    simModel.value=f;
+    pills(simModel,f);
     const items=simItems=SIM.filter(x=>x.family===f);
     simTask.innerHTML="";
-    items.forEach(it=>{const o=document.createElement("option");
-      o.value=it.task+it.idx;o.textContent=it.ours_ok?it.task:it.task+", Fermata-hold fails";simTask.appendChild(o);});
+    items.forEach(it=>{const b=document.createElement("button");b.className="pill";b.type="button";b.setAttribute("role","tab");
+      b.dataset.v=it.task+it.idx;b.textContent=it.ours_ok?it.task:it.task+", Fermata-hold fails";simTask.appendChild(b);});
     const same=cur&&items.find(x=>x.task===cur.task&&x.idx===cur.idx);
     sLoad(same||items[0]);
   }
-  simModel.addEventListener("change",()=>sFamily(simModel.value));
-  simTask.addEventListener("change",()=>{const it=simItems.find(x=>x.task+x.idx===simTask.value);if(it)sLoad(it);});
+  onPill(simModel,sFamily);
+  onPill(simTask,v=>{const it=simItems.find(x=>x.task+x.idx===v);if(it)sLoad(it);});
   sb.addEventListener("timeupdate",()=>{if(cur)document.getElementById("tl-head").style.left=(sb.currentTime/cur.duration_s*100)+"%";});
   function sEnded(){if(sb.ended&&so.ended){[sb,so].forEach(v=>{try{v.currentTime=0;}catch(e){}});sRate();if(sPlaying)sPlayBoth();}}
   sb.addEventListener("ended",sEnded);so.addEventListener("ended",sEnded);
@@ -765,12 +757,12 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
     return el;
   }
   function load(it){
-    chips.value=it.key;
+    window.cpPills.pills(chips,it.key);
     box.innerHTML="";
     MODELS.forEach(m=>CONDS.forEach(c=>box.appendChild(cell(m,c,it.cells[m[0]][c[0]],it.none&&it.none[m[0]][c[0]]))));
   }
-  R.forEach(it=>{const o=document.createElement("option");o.value=it.key;o.textContent=it.task;chips.appendChild(o);});
-  chips.addEventListener("change",()=>{const it=R.find(x=>x.key===chips.value);if(it)load(it);});
+  R.forEach(it=>{const b=document.createElement("button");b.className="pill";b.type="button";b.setAttribute("role","tab");b.dataset.v=it.key;b.textContent=it.task;chips.appendChild(b);});
+  window.cpPills.onPill(chips,v=>{const it=R.find(x=>x.key===v);if(it)load(it);});
   load(R.find(x=>x.key==="grab_roller")||R[0]);
   if("IntersectionObserver" in window){
     new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting;
