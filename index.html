@@ -327,10 +327,10 @@ footer{border-top:0}
   <a class="navbrand" href="#top">Colla<b>Parte</b></a>
   <ul>
     <li><a class="lk" href="#overview">Overview</a></li>
+    <li><a class="lk" href="#results">Results</a></li>
     <li><a class="lk" href="#bench">Benchmark</a></li>
     <li><a class="lk" href="#analysis">Analysis</a></li>
     <li><a class="lk" href="#method">Method</a></li>
-    <li><a class="lk" href="#results">Results</a></li>
     <li><a class="lk" href="#real">Real World</a></li>
     <li><a class="lk" href="#bibtex">BibTeX</a></li>
   </ul>
@@ -373,8 +373,6 @@ footer{border-top:0}
 <section id="overview" class="tint"><div class="wrap">
   <h2>Policies know what to do, but not when</h2>
   <p class="prose key">When the partner arm pauses 8–16 s, π0.5 drops from <b>46%</b> to <b>10%</b> success.<br><em>Fermata</em> stops it from leaving the wait early and recovers <b>27–34%</b>.</p>
-
-  <h3 class="subhead">Fermata-hold, step by step</h3>
   <div class="fm" id="fm">
     <div class="fm-card"><div class="fm-stage"><video muted playsinline preload="auto" src="assets/video/movie.mp4" poster="assets/video/movie_still.jpg"></video><div class="fm-badges" aria-live="polite"></div><div class="fm-fade" aria-hidden="true"></div><div class="fm-top" aria-hidden="true"></div><div class="fm-title" aria-live="polite"></div><div class="fm-speed" aria-hidden="true"></div>
       <button class="fm-big" type="button" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
@@ -390,41 +388,7 @@ footer{border-top:0}
   </div>
 </div></section>
 
-<section id="bench"><div class="wrap">
-  <h2>10 bimanual tasks, 5 partner timings</h2>
-  <p class="lede">The ego policy runs the left arm, and a scripted partner runs the right. Only the partner's timing changes.</p>
-  <div class="two bench-top">
-    <figure class="figs"><div class="plate"><img src="assets/partner_conditions.png" alt="Test partner conditions. The partner follows the demonstrated timing, pauses before its cue, or moves at 0.5 or 1.5 times speed, and the ego waits for the cue before lifting."></div>
-      <figcaption>Partner timings. The arrow marks the cue, the partner action that ends the ego's wait.</figcaption></figure>
-    <dl class="bdef">
-      <div><dt>Ego</dt><dd>Sees the head camera, its wrist camera, and its own joints. It never sees the partner's state or plan.</dd></div>
-      <div><dt>Partner</dt><dd>Pauses 1–2 s or 8–16 s before its cue, or moves at 0.5× or 1.5× speed, regardless of the ego.</dd></div>
-      <div><dt>Training</dt><dd>52 demonstrations per task, all with the original partner timing.</dd></div>
-      <div><dt>Evaluation</dt><dd>50 test scenes per task and 2,000 episodes per policy. Success requires contact checks that confirm both arms took part.</dd></div>
-    </dl>
-  </div>
-  <figure class="wide figs" style="margin-top:28px"><div class="plate"><img src="assets/tasks.png" alt="The ten CollaParte tasks grouped by joint lifting, handover, division of labor, and support."></div>
-    <figcaption>Eight tasks from RoboTwin 2.0 and two assembly tasks from Fabrica, simulated on a bimanual YAM robot and grouped by how the two arms depend on each other.</figcaption></figure>
-</div></section>
-
-<section id="analysis" class="tint"><div class="wrap">
-  <h2>Policies depart before the partner's cue</h2>
-  <p class="lede">π0.5 departs at the same time however long the partner pauses. Holding it until the cue lifts success from <b>10%</b> to <b>46%</b>.</p>
-  <div class="two figs">
-    <figure><div class="plate"><img src="assets/failure_cases_main.png" alt="Failure types of pi0.5. Rows show rollouts in which the ego departs before the cue or arrives late, with the failure frame outlined in red."></div>
-      <figcaption>Failure types of π0.5.</figcaption></figure>
-    <figure><div class="plate"><img src="assets/departure.png" alt="Departure timing. The pause-follow ratio is 0.11 for pi0.5 and 0.69 for Fermata-hold. In Handover Mic, pi0.5 opens its gripper 0.6 seconds after the pause starts for every pause length."></div>
-      <figcaption>Departure delay per second of added pause: 0.11 for π0.5.</figcaption></figure>
-  </div>
-</div></section>
-
-<section id="method"><div class="wrap">
-  <h2><span class="fermata" tabindex="0" aria-label="Fermata"><span aria-hidden="true"><span class="F"><span class="arc"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M4 23 C 18 0, 82 0, 96 23" vector-effect="non-scaling-stroke"/></svg><b></b></span><i class="stem"></i><i class="top"></i><i class="mid"></i></span>ermata</span></span> keeps the departure out of the wait</h2>
-  <figure class="wide"><div class="plate"><img src="assets/fermata_variants.png" alt="Overview of Fermata. (a) Fermata-hold replaces the departure in a target chunk with the held pose. (b) Fermata-mask gives these actions no loss. (c) The hold check executes only a holding prefix and re-plans. (d) Fermata-gate holds the ego while a binary gate predicts a wait."></div></figure>
-  <p class="prose"><b class="v hold">Fermata-hold</b> trains on the held pose during waits.<br><b class="v mask">Fermata-mask</b> drops the departure from the loss.<br><b class="v gate">Fermata-gate</b> stops the unchanged policy while a gate detects a wait.</p>
-</div></section>
-
-<section id="results" class="tint"><div class="wrap">
+<section id="results"><div class="wrap">
   <h2><span class="fermata" tabindex="0" aria-label="Fermata"><span aria-hidden="true"><span class="F"><span class="arc"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M4 23 C 18 0, 82 0, 96 23" vector-effect="non-scaling-stroke"/></svg><b></b></span><i class="stem"></i><i class="top"></i><i class="mid"></i></span>ermata</span></span> on four policies</h2>
   <p class="lede">Simulation success rate (%). The hatched oracle gate uses privileged simulator state.</p>
   <div class="tabs" role="tablist" aria-label="Metric" id="metric">
@@ -469,6 +433,37 @@ footer{border-top:0}
     <div class="roll" id="roll"></div>
   </details>
 </div></section>
+
+<section id="bench" class="tint"><div class="wrap">
+  <h2>10 bimanual tasks, 5 partner timings</h2>
+  <p class="lede">The ego policy runs the left arm, and a scripted partner runs the right. Only the partner's timing changes.</p>
+  <div class="two bench-top">
+    <figure class="figs"><div class="plate"><img src="assets/partner_conditions.png" alt="Test partner conditions. The partner follows the demonstrated timing, pauses before its cue, or moves at 0.5 or 1.5 times speed, and the ego waits for the cue before lifting."></div></figure>
+    <dl class="bdef">
+      <div><dt>Ego</dt><dd>Sees the head camera, its wrist camera, and its own joints. It never sees the partner's state or plan.</dd></div>
+      <div><dt>Partner</dt><dd>Pauses 1–2 s or 8–16 s before its cue, or moves at 0.5× or 1.5× speed, regardless of the ego.</dd></div>
+      <div><dt>Training</dt><dd>52 demonstrations per task, all with the original partner timing.</dd></div>
+      <div><dt>Evaluation</dt><dd>50 test scenes per task and 2,000 episodes per policy. Success requires contact checks that confirm both arms took part.</dd></div>
+    </dl>
+  </div>
+  <figure class="wide figs" style="margin-top:28px"><div class="plate"><img src="assets/tasks.png" alt="The ten CollaParte tasks grouped by joint lifting, handover, division of labor, and support."></div></figure>
+</div></section>
+
+<section id="analysis"><div class="wrap">
+  <h2>Policies depart before the partner's cue</h2>
+  <p class="lede">π0.5 leaves its wait before the partner's cue, at the same time however long the partner pauses.</p>
+  <div class="two figs">
+    <figure><div class="plate"><img src="assets/failure_cases_main.png" alt="Failure types of pi0.5. Rows show rollouts in which the ego departs before the cue or arrives late, with the failure frame outlined in red."></div></figure>
+    <figure><div class="plate"><img src="assets/departure.png" alt="Departure timing. The pause-follow ratio is 0.11 for pi0.5 and 0.69 for Fermata-hold. In Handover Mic, pi0.5 opens its gripper 0.6 seconds after the pause starts for every pause length."></div></figure>
+  </div>
+</div></section>
+
+<section id="method" class="tint"><div class="wrap">
+  <h2><span class="fermata" tabindex="0" aria-label="Fermata"><span aria-hidden="true"><span class="F"><span class="arc"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M4 23 C 18 0, 82 0, 96 23" vector-effect="non-scaling-stroke"/></svg><b></b></span><i class="stem"></i><i class="top"></i><i class="mid"></i></span>ermata</span></span> keeps the departure out of the wait</h2>
+  <figure class="wide"><div class="plate"><img src="assets/fermata_variants.png" alt="Overview of Fermata. (a) Target chunk from a frame in a wait. The demonstrated chunk contains the lift after the cue. Fermata-hold replaces these actions with the held pose, Fermata-mask masks them from the loss, and Fermata-gate keeps the demonstrated targets. (b) Execution when the partner pauses. pi0.5 lifts before the cue. Fermata-hold and Fermata-mask execute the first 4 of 32 actions while a predicted chunk holds and then re-plan, and Fermata-gate holds the ego while a binary gate predicts a wait."></div></figure>
+  <p class="prose"><b class="v hold">Fermata-hold</b> trains on the held pose during waits.<br><b class="v mask">Fermata-mask</b> drops the departure from the loss.<br><b class="v gate">Fermata-gate</b> stops the unchanged policy while a gate detects a wait.</p>
+</div></section>
+
 
 <section id="real"><div class="wrap">
   <h2>Real-robot results</h2>
