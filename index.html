@@ -275,10 +275,10 @@ footer{padding-block:2.25rem 3.5rem;color:var(--muted);font-size:.85rem}
 .fermata .F .stem{top:0;bottom:0;width:.085em}
 .fermata .F .top{top:0;height:.08em;width:100%}
 .fermata .F .mid{top:.31em;height:.075em;width:calc(100% - .07em)}
-.fermata .arc{position:absolute;left:50%;width:.52em;margin-left:-.2em;bottom:100%;height:.42em;margin-bottom:.07em;pointer-events:none}
-.fermata .arc svg{display:block;width:100%;height:.34em;overflow:visible}
+.fermata .arc{position:absolute;left:50%;width:.4em;margin-left:-.14em;bottom:100%;height:.33em;margin-bottom:.06em;pointer-events:none}
+.fermata .arc svg{display:block;width:100%;height:.26em;overflow:visible}
 .fermata .arc path{fill:none;stroke:var(--accent);stroke-width:1.8px;stroke-linecap:round}
-.fermata .arc b{position:absolute;left:50%;top:.19em;width:.14em;height:.14em;margin-left:-.07em;border-radius:50%;background:var(--accent)}
+.fermata .arc b{position:absolute;left:50%;top:.15em;width:.11em;height:.11em;margin-left:-.055em;border-radius:50%;background:var(--accent)}
 @keyframes Fwide{0%,100%{width:.5em}35%,72%{width:2.6em}}
 .fermata.hold .F{animation:Fwide 2.6s cubic-bezier(.45,0,.25,1) both}
 
@@ -384,7 +384,13 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
 @media (max-width:700px){.bench-defs .bdef{grid-template-columns:1fr}}
 
 /* Fermata explainers under the movie (2026-12-10) */
-.fx{display:grid;gap:.75rem;margin-top:1.5rem}
+.fx{display:grid;gap:.75rem;margin-top:.75rem}
+.fx-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem 1rem;width:max-content;max-width:100%;margin:1.5rem auto 0;padding:.45rem 1rem;background:var(--bg);border:1.5px solid #CBD5E1;border-radius:10px;font-size:.84rem;color:var(--fg)}
+.fx-legend .fl{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap}
+.fx-legend svg{width:30px;height:14px;flex:none}
+.fx-legend .fl-rule{width:1.5px;height:20px;background:#CBD5E1}
+@media (max-width:760px){.fx-legend .fl-rule{display:none}}
+
 .fx-card{display:grid;grid-template-columns:14rem minmax(0,1fr);gap:1.5rem;align-items:center;border:1px solid var(--line);border-radius:var(--r-l,10px);padding:.75rem 1.25rem}
 .fx-t h3{font:600 1.25rem/1.2 var(--display);margin:0 0 .5rem}
 .fx-t p{margin:0;color:var(--muted);font-size:1rem;line-height:1.5}
@@ -392,7 +398,7 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
 @media (max-width:760px){.fx-card{grid-template-columns:1fr;gap:.5rem}}
 
 /* Benchmark: setup, partner timings, tasks (2026-12-10) */
-.bsetup{margin:0 0 2.25rem}
+.bsetup{margin:1.5rem 0 2.25rem}
 .bsetup-stage{position:relative}
 .bsetup-stage video,.bsuite video{display:block;width:100%;height:auto;border-radius:var(--r-m,8px);background:#fff}
 .bsetup figcaption{margin-top:.6rem;color:var(--muted);font-size:.95rem}
@@ -405,14 +411,14 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
 .split span i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:5px;color:#fff;font-style:normal;font-size:.9rem}
 .split span em{font-style:normal}
 .split .whole{left:3%;right:3%;border:2.5px dashed #1f2937}
-.split .whole span{left:50%;top:-14px;transform:translateX(-50%);border:1.5px solid #1f2937}
+.split .whole span{left:50%;top:10px;transform:translateX(-50%);border:1.5px solid #1f2937}
 .split .half{opacity:0;transform:scale(1.03)}
 .split .half.l{left:3%;right:45.5%;border:3px solid #197A8A}
 .split .half.r{left:55.5%;right:3%;border:3px solid #6B7280}
 .split .half span{left:10px;bottom:10px}
 .split .half.l span i{background:#197A8A}.split .half.r span i{background:#6B7280}
 .split .half.r .p{display:none}
-.split .q{left:50%;right:auto;top:58%;bottom:auto;opacity:0;transform:translate(-50%,-50%)}
+.split .q{left:50%;right:auto;top:72%;bottom:auto;opacity:0;transform:translate(-50%,-50%)}
 .split .q span{position:static;background:#1f2937;color:#fff;font:400 1.5rem/1.2 var(--display);padding:11px 22px;border-radius:9px}
 .split[data-phase="whole"] .whole{opacity:1}
 .split:not([data-phase="whole"]) .whole{opacity:0}
@@ -426,10 +432,10 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
 .split[data-state] .half.r span{background:#4B5563;color:#fff;font-size:1.25rem;font-weight:400;padding:7px 14px 7px 8px}
 .split[data-state] .half.r span i{background:#fff;color:#4B5563}
 /* the moment R stops: the box pulses and a pause sign pops up, then stays */
-.split .pz{position:absolute;left:50%;top:42%;display:none;gap:12px;transform:translate(-50%,-50%)}
+.split .pz{position:absolute;left:50%;top:50%;display:none;gap:12px;transform:translate(-50%,-50%)}
 .split .pz i{display:block;width:16px;height:56px;border-radius:4px;background:#4B5563}
 .split[data-stop] .pz{display:flex;animation:fx-pop .6s cubic-bezier(.2,.8,.2,1.2) both}
-.split .sym{position:absolute;left:50%;top:42%;display:none;transform:translate(-50%,-50%);font:400 3.4rem/1 var(--display);color:#4B5563;letter-spacing:-.02em;background:#fff;padding:.3em .45em .35em;border-radius:14px;box-shadow:0 0 0 1.5px #e2e8f0}
+.split .sym{position:absolute;left:50%;top:50%;display:none;transform:translate(-50%,-50%);font:400 3.4rem/1 var(--display);color:#4B5563;letter-spacing:-.02em;background:#fff;padding:.3em .45em .35em;border-radius:14px;box-shadow:0 0 0 1.5px #e2e8f0}
 .split .pz{background:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 0 0 1.5px #e2e8f0}
 .split[data-state="slower"] .sym.slow,.split[data-state="faster"] .sym.fast{display:block;animation:fx-pop .6s cubic-bezier(.2,.8,.2,1.2) both}
 .split[data-stop] .half.r{animation:fx-pulse .9s ease-out 1}
@@ -454,6 +460,114 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
 .bintro{margin:1rem 0 0;max-width:46rem;color:var(--muted);font-size:1.02rem;line-height:1.6}
 .bintro b{color:var(--fg);font-weight:500}
 .blead{margin:-.25rem 0 .9rem;color:var(--muted)}
+/* 2026-12-10 (user): result charts with boxed legends as in the paper figures, Regular and larger chart text */
+.legend{justify-self:center;width:max-content;max-width:100%;padding:.45rem 1rem;border:1.5px solid #CBD5E1;border-radius:10px;background:var(--bg);color:var(--fg);font-size:.9rem;gap:.375rem 1.2rem}
+.yaxis{font:400 .82rem/1 var(--body)}
+.col span{font:400 .95rem/1 var(--display)}
+.mbar span{font:400 .8rem/1 var(--display)}
+.xlabels div{font-weight:400;font-size:1rem}
+.xlabels small{font-size:.84rem}
+.delta em{font:400 .85rem/1 var(--body)}
+/* title cards of the setup clip (2026-12-10) */
+.ttl{position:absolute;inset:0;pointer-events:none;border-radius:var(--r-m,8px);overflow:hidden}
+.ttl .card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;text-align:center;background:rgba(255,255,255,.62);opacity:0;transition:opacity 1.2s ease}
+.ttl .card p{margin:0;opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.ttl .wm{font:400 clamp(2.2rem,1.2rem + 4.2vw,4.4rem)/1.05 var(--display);letter-spacing:-.03em;color:var(--fg)}
+.ttl .wm b{font-weight:600;color:var(--accent)}
+.ttl .sub{font:400 clamp(.95rem,.75rem + .8vw,1.3rem)/1.35 var(--display);color:var(--fg);max-width:30em;text-wrap:balance;padding:0 1rem}
+.ttl .chips{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.35rem}
+.ttl .chips span{font:400 clamp(.82rem,.7rem + .4vw,1rem)/1 var(--display);padding:.45rem .8rem;border-radius:999px;border:1.5px solid #CBD5E1;color:var(--fg);background:#fff}
+.bsetup-stage[data-title="card"] .c1{opacity:1}
+.bsetup-stage[data-title="card"] .c1 p{opacity:1;transform:none}
+.ttl .card p:nth-child(1){transition-delay:.35s}.ttl .card p:nth-child(2){transition-delay:.55s}.ttl .card p:nth-child(3){transition-delay:.75s}
+.bsetup-stage[data-title] .split{opacity:0;transition:opacity .3s}
+.ttl-bg{position:absolute;inset:-14px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:6px;background:#fff;filter:none;opacity:0;transition:opacity .5s ease,filter 1.4s ease}
+.ttl-bg video{width:100%;height:100%;object-fit:cover;display:block}
+.bsetup-stage[data-title] .ttl-bg{opacity:1}
+.bsetup-stage[data-title="card"] .ttl-bg{filter:blur(12px) saturate(.9)}
+@media (max-width:600px){.ttl .card{gap:.3rem}.ttl .wm{font-size:1.9rem}.ttl .sub{font-size:.85rem}.ttl .chips{gap:.3rem;flex-wrap:nowrap}.ttl .chips span{font-size:.68rem;padding:.3rem .5rem}}
+/* problem clip in the style of the setup clip (2026-12-10): tinted halves split by a line, labels at the top of each half */
+.pb{margin:1.5rem 0 0}
+.pb-stage{position:relative;border-radius:var(--r-m,8px);overflow:hidden}
+.pb-stage>video{display:block;width:100%;height:auto;background:#000}
+.pov{position:absolute;inset:0;pointer-events:none}
+.pov .div{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(15,23,42,.12)}
+.pov .half{position:absolute;top:0;bottom:0;transition:background-color .3s}
+.pov .half.l{left:0;right:50%;background:rgba(25,122,138,.10)}
+.pov .half.r{left:50%;right:0;background:rgba(75,85,99,.06)}
+.pov .where{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;display:flex;align-items:stretch;z-index:2;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.2)}
+.pov .where span{display:flex;flex:none;align-items:center;font:400 .95rem/1 var(--display);padding:7px 11px;white-space:nowrap}
+.pov .where .tag{background:#1f2937;color:#fff}
+.pov .where .task{background:#fff;color:#1f2937}
+.pov .half span{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:8px;padding:5px 11px 5px 5px;font:400 1.05rem/1 var(--display);color:#1f2937;box-shadow:0 1px 3px rgba(15,23,42,.2)}
+.pov .half.r span{left:auto;right:12px}
+.pov .half span i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:5px;color:#fff;font-style:normal;font-size:.9rem}
+.pov .half em{font-style:normal}
+.pov .half.l span i{background:#197A8A}.pov .half.r span i{background:#6B7280}
+.pov .half.r .p,.pov .half.l .f{display:none}
+.pov .pz{position:absolute;left:50%;top:50%;display:none;gap:7px;transform:translate(-50%,-50%);background:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 1px 4px rgba(15,23,42,.25)}
+.pov .pz i{display:block;width:8px;height:28px;border-radius:3px;background:#4B5563}
+.pov[data-paused] .half.r{background:rgba(75,85,99,.16)}
+.pov[data-paused] .half.r .n{display:none}.pov[data-paused] .half.r .p{display:inline}
+.pov[data-paused] .half.r span{background:#4B5563;color:#fff}.pov[data-paused] .half.r span i{background:#fff;color:#4B5563}
+.pov[data-paused] .pz{display:flex;animation:fx-pop .6s cubic-bezier(.2,.8,.2,1.2) both}
+.pov[data-fail] .half.l{background:rgba(217,84,79,.16)}
+.pov[data-fail] .half.l .n{display:none}.pov[data-fail] .half.l .f{display:inline}
+.pov[data-fail] .half.l span{background:#D9544F;color:#fff;animation:pb-pop .45s cubic-bezier(.2,.8,.2,1.2) both}.pov[data-fail] .half.l span i{background:#fff;color:#D9544F}
+@keyframes pb-pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.pov .q{position:absolute;left:25%;top:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .35s}
+.pov .q span{display:block;background:#D9544F;color:#fff;font:400 1.35rem/1.2 var(--display);padding:10px 18px;border-radius:9px;white-space:nowrap;box-shadow:0 1px 4px rgba(15,23,42,.25)}
+.pov[data-fail] .q{opacity:1}
+@media (max-width:600px){.pov .where span,.pov .half span{font-size:.7rem;padding:4px 7px}.pov .half span{top:6px;left:6px}.pov .half.r span{right:6px}.pov .half span i{width:15px;height:15px;font-size:.62rem}.pov .where{bottom:6px}.pov .q span{font-size:.78rem;padding:5px 9px}.pov .pz{padding:7px 9px}.pov .pz i{width:5px;height:15px}}
+@media (max-width:600px){.split span{font-size:.72rem;padding:4px 7px 4px 4px}.split span i{width:16px;height:16px;font-size:.66rem}.split[data-state] .half.r span{font-size:.72rem;padding:4px 7px 4px 4px}.split .q span{font-size:.85rem;padding:6px 10px}.split .pz{padding:7px 9px}.split .pz i{width:5px;height:15px}.split .sym{font-size:1.5rem}.split .whole span{top:6px}.split .half span{left:5px;bottom:5px}}
+/* 2026-12-10 (user): one minimal white scene box with a slash, stronger teal, labels at the bottom corners */
+.pov .where{top:12px;bottom:auto;align-items:center;gap:.45rem;background:#fff;padding:7px 12px;border-radius:8px;box-shadow:0 1px 3px rgba(15,23,42,.18);overflow:visible}
+.pov .where span{padding:0;background:none!important;color:#1f2937!important;font:400 .95rem/1 var(--display)}
+.pov .where b{font-weight:400;color:#9AA2AD}
+.pov .half.l{background:rgba(25,122,138,.24)}
+.pov .half span{top:auto;bottom:12px}
+@media (max-width:600px){.pov .where{top:6px;padding:4px 8px;gap:.3rem}.pov .where span{font-size:.7rem}.pov .half span{bottom:6px;top:auto}}
+/* the setup clip in the same style: tinted halves split by a white line, no outlined boxes */
+.bsetup-stage{border-radius:var(--r-m,8px);overflow:hidden}
+.split>div:not(.q){top:0;bottom:0;border-radius:0}
+.split .whole{left:0;right:0;border:none}
+.split .whole span{top:12px;border:none;box-shadow:0 1px 3px rgba(15,23,42,.18)}
+.split .half{transform:none}
+.split .half.l{left:0;right:50%;border:none;background:rgba(25,122,138,.24)}
+.split .half.r{left:50%;right:0;border:none;background:rgba(75,85,99,.06)}
+.split[data-state] .half.r{border:none;background:rgba(75,85,99,.18)}
+.split .half span{left:12px;bottom:12px;box-shadow:0 1px 3px rgba(15,23,42,.18)}
+.split .half.r span{left:auto;right:12px}
+.split::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.95);opacity:0;transition:opacity .45s}
+.split:not([data-phase="whole"])::after{opacity:1}
+.split .q{z-index:3}   /* the what-if banner sits above the centre line (user) */
+@media (max-width:600px){.split .whole span{top:6px}.split .half span{left:5px;bottom:5px}.split .half.r span{right:5px;left:auto}}
+/* opening steps of the setup clip: caption banner in every step, one half at a time (2026-12-10) */
+.split[data-q] .q{opacity:1}
+.split .q.in span{animation:pb-pop .45s cubic-bezier(.2,.8,.2,1.2) both}
+.split .whole span{display:none}
+.split[data-focus="l"] .half.r{background:rgba(75,85,99,0)}
+.split[data-focus="l"] .half.r span{opacity:0}
+.split[data-focus="r"] .half.l{background:rgba(25,122,138,.1)}
+.split .half span{transition:opacity .4s}
+.split .half{transition:background-color .5s,opacity .45s}
+/* the cut step: the white line draws down the middle, both halves still plain (2026-12-10) */
+.split::after{transform:scaleY(0);transform-origin:top;transition:opacity .2s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.split:not([data-phase="whole"])::after{transform:scaleY(1)}
+.split[data-focus="cut"] .half{background:rgba(255,255,255,0)}
+.split[data-focus="cut"] .half span{opacity:0}
+.split[data-focus="cut"]::after{width:4px;margin-left:-2px}
+/* captions inside each half for the learned arm and the replayed arm (2026-12-10, user) */
+.split .hc{position:absolute;top:50%;width:44%;display:flex;justify-content:center;transform:translateY(-50%);opacity:0;transition:opacity .45s;z-index:3}
+.split .hc.l{left:3%}.split .hc.r{right:3%}
+.split>.hc.hc{top:0;bottom:0;height:auto;transform:none;border:none;border-radius:0;background:none;align-items:center}
+.split .hc span{left:auto;bottom:auto;gap:0;border:none}
+.split .hc span{position:static;display:block;text-align:center;font:400 1.3rem/1.25 var(--display);padding:10px 16px;border-radius:9px;color:#fff;box-shadow:none;text-wrap:balance}
+.split .hc.l span{background:#197A8A}.split .hc.r span{background:#4B5563}
+.split[data-focus="l"] .hc.l,.split[data-focus="r"] .hc.l,.split[data-focus="r"] .hc.r{opacity:1}
+@media (max-width:600px){.split .hc span{font-size:.72rem;padding:5px 7px}}
+@media (max-width:600px){.split .q span{white-space:normal;max-width:90vw;text-align:center;text-wrap:balance;line-height:1.25}.split .q{top:74%}.split>.hc.hc{bottom:45%}.split[data-q] .half span{opacity:0}}
+.split .hc span b{font-weight:600}
 </style>
 
 <div class="site-top"><div class="site-top-in">
@@ -485,7 +599,7 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
     <span><a href="https://jaeyoonjung.me/" target="_blank" rel="noopener noreferrer">Jaeyoon Jung</a><sup>4</sup></span>
     <span><a href="https://suhwanchoi.me/" target="_blank" rel="noopener noreferrer">Suhwan Choi</a><sup>5</sup></span>
     <span><a href="https://scholar.google.com/citations?user=ezJ82YMAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Jin Hyeon Kim</a><sup>2,4</sup></span>
-    <span><a href="https://cvlab.kaist.ac.kr/members/faculty" target="_blank" rel="noopener noreferrer">Seungryong Kim</a><sup>2,6,†</sup></span>
+    <span><a href="https://cvlab.kaist.ac.kr/members/faculty" target="_blank" rel="noopener noreferrer">Seungryong Kim</a><sup>2,†</sup></span>
     <span><a href="https://alohays.github.io/" target="_blank" rel="noopener noreferrer">Yunsung Lee</a><sup>4,†</sup></span>
   </p>
   <div class="affils" aria-label="Affiliations">
@@ -494,7 +608,6 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
     <span class="affil"><sup>3</sup><img src="assets/logos/eth_zurich.png" alt="ETH Zurich" style="width:108px"></span>
     <span class="affil"><sup>4</sup><img src="assets/logos/maum_ai.png" alt="Maum.ai" style="width:90px"></span>
     <span class="affil"><sup>5</sup><img src="assets/logos/seoul_national_university.png" alt="Seoul National University" style="width:72px"></span>
-    <span class="affil"><sup>6</sup><img src="assets/logos/intent_robotics.png" alt="Intent Robotics" style="width:150px"></span>
   </div>
   <p class="contrib"><sup>*</sup>Equal contribution &nbsp; <sup>†</sup>Co-corresponding authors</p>
   <div class="links">
@@ -511,16 +624,10 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
     <p class="claim">A bimanual demonstration becomes a <b>collaboration test</b><br>when only one arm is learned.</p>
     <p class="bintro">The policy controls the left arm, and the right arm replays its recorded motion as the partner.<br>At test time the partner <b>pauses</b>, moves <b>slower</b>, or moves <b>faster</b> than in training.</p>
   </div>
-  <h3 class="subhead">Two arms, one policy</h3>
   <figure class="bsetup">
-    <div class="bsetup-stage"><video autoplay muted loop playsinline preload="auto" src="assets/video/setup_mic.mp4" poster="assets/video/setup_mic.jpg"
-      aria-label="Handover Mic with the original timing: the learned left arm hands the microphone to the right arm, which replays its recorded motion."></video>
-      <div class="split" aria-hidden="true" data-phase="whole">
-        <div class="whole"><span>one bimanual demonstration</span></div>
-        <div class="half l"><span><i>L</i>learned policy</span></div>
-        <div class="half r"><b class="pz" aria-hidden="true"><i></i><i></i></b><b class="sym slow" aria-hidden="true">0.5×</b><b class="sym fast" aria-hidden="true">1.5×</b><span><i>R</i><em class="n">recorded partner</em><em class="p"></em></span></div>
-        <div class="q"><span></span></div>
-      </div></div>
+    <!-- captions and title card are baked into the video (2026-12-10, user); overlay source and renderer: collaparte-page/raw/explainer/ -->
+    <div class="bsetup-stage"><video autoplay muted loop playsinline preload="auto" src="assets/video/setup_explainer.mp4" poster="assets/video/setup_explainer.jpg"
+      aria-label="One bimanual demonstration is split into two arms: the policy learns to control only the left arm and the right arm replays the demonstration. The partner then pauses, moves slower, or moves faster. Ends on the CollaParte title."></video></div>
   </figure>
   <h3 class="subhead">Tasks</h3>
   <p class="blead">Ten tasks from RoboTwin 2.0 and Fabrica, grouped by how the two arms depend on each other.<br>Click a clip to replay it.</p>
@@ -555,23 +662,29 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
     <h2>Problem: Action Leakage</h2>
     <p class="claim">Under 8–16 s pauses, π0.5 drops from <b>46%</b> to <b>10%</b>.<br>It <b>departs before the partner&rsquo;s cue</b>.</p>
   </div>
-  <div class="fm" id="fm">
-    <div class="fm-card"><div class="fm-stage"><video muted playsinline preload="auto" src="assets/video/movie_problem.mp4" poster="assets/video/movie_still.jpg"></video><div class="fm-badges" aria-live="polite"></div><div class="fm-fade" aria-hidden="true"></div><div class="fm-top" aria-hidden="true"></div><div class="fm-title" aria-live="polite"></div><div class="fm-speed" aria-hidden="true"></div>
-      <button class="fm-big" type="button" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-      <div class="fm-vc">
-        <button class="fm-play fm-ic" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
-        <div class="fm-bar" tabindex="0" role="slider" aria-label="Seek"><div class="fm-ticks"></div><div class="fm-fill"><i></i></div></div>
-        <span class="fm-time">0:00 / 0:00</span>
-        <button class="fm-sound fm-ic" type="button" aria-label="Turn sound on" title="Sound" hidden><svg class="i-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      </div></div>
-    <svg viewBox="0 0 760 152" role="img" aria-label="Timeline of the left arm, the right arm, and the action chunk"></svg></div>
-    <p class="fm-cap" aria-live="polite"></p>
-    <div class="fm-chaps"></div>
-  </div>
+  <!-- 2026-12-10 (user): the problem shown in the style of the setup clip, on the real robot and in simulation, without the
+       player bar or an end card (user). problem_explainer.mp4 bakes the captions onto the source clip (renderer in collaparte-page/raw/explainer/).
+       Source clip problem_pair.mp4 (kept outside the site) = real Lift Pot (failure run pot-execute-...b9af9c, head camera 15.5-23.5 s, 1.4x;
+       not 21d2f7, which succeeds) + sim Lift Pot (rollouts/lift_pot__pi05__failure__Pause8, 3-9 s, wider camera than Handover Mic,
+       blurred side fill, 1.3x). -->
+  <figure class="pb" id="pb">
+    <div class="pb-stage"><video autoplay muted loop playsinline preload="auto" src="assets/video/problem_explainer.mp4" poster="assets/video/problem_explainer.jpg"
+      aria-label="With the partner paused, pi0.5 lifts the pot early, on the real robot and in simulation."></video></div>
+  </figure>
 </div></section>
 
 <section id="method"><div class="wrap">
   <div class="sec-head"><h2><span class="fermata" tabindex="0" aria-label="Fermata"><span aria-hidden="true"><span class="F"><span class="arc"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M4 23 C 18 0, 82 0, 96 23" vector-effect="non-scaling-stroke"/></svg><b></b></span><i class="stem"></i><i class="top"></i><i class="mid"></i></span>ermata</span></span>: Remedies for Action Leakage</h2></div>
+    <!-- legend of the cards, boxed and in two groups as in the paper figure (2026-12-10) -->
+    <div class="fx-legend" aria-hidden="true">
+      <span class="fl"><svg viewBox="0 0 36 16"><path d="M2 8H34" stroke="var(--fg)" stroke-width="2"/></svg>demonstration</span>
+      <span class="fl"><svg viewBox="0 0 36 16"><path d="M2 8H34" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg>Fermata</span>
+      <span class="fl"><svg viewBox="0 0 36 16"><path d="M2 8H34" stroke="var(--base)" stroke-width="2" stroke-dasharray="6 4"/></svg>w/o Fermata</span>
+      <i class="fl-rule"></i>
+      <span class="fl"><svg viewBox="0 0 36 16"><rect x="1" y="1" width="34" height="14" rx="3" fill="var(--fm-soft)" opacity=".7"/></svg>target window</span>
+      <span class="fl"><svg viewBox="0 0 36 16"><path d="M3 8H33" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1.5 4.5"/></svg>predicted chunk</span>
+      <span class="fl"><svg viewBox="0 0 36 16"><defs><pattern id="flH" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--fm-track)"/><rect width="1.6" height="5" fill="var(--base)" opacity=".5"/></pattern></defs><rect x="1" y="3" width="34" height="10" rx="2" fill="url(#flH)"/></svg>partner pauses</span>
+    </div>
     <div class="fx" aria-label="How the three Fermata remedies keep the departure out of the wait">
       <article class="fx-card" data-kind="hold"><div class="fx-t"><h3><b class="v hold">Fermata-hold</b></h3><p>Trains on the held pose during a wait, and re-plans while the prediction holds.</p></div>
         <svg viewBox="0 0 400 152" role="img" aria-label="Fermata-hold: in training, the lift inside the target chunk taken during the wait becomes the held pose; at test time, while R pauses, the arm runs the first actions of each holding prediction and predicts again, then lifts after the cue."></svg></article>
@@ -920,39 +1033,8 @@ document.querySelectorAll(".vgrid").forEach(g => {
     v.addEventListener("loadedmetadata", () => { v.playbackRate = r; });
     v.addEventListener("play", () => { if (v.playbackRate !== r) v.playbackRate = r; });
   });
-  set(".bsetup video", 1.5);
   set("#bench .vgrid video", 1.5);
 })();
 </script>
-<script src="assets/video/setup_phases.js"></script>
-<script>
-// setup clip phases from assets/video/setup_phases.js (written by collaparte-page/raw/build_partner_suite.py)
-(function () {
-  const v = document.querySelector(".bsetup video"), sp = document.querySelector(".bsetup .split"), P = window.SETUP_PHASES;
-  if (!v || !sp || !P) return;
-  const q = sp.querySelector(".q span"), rp = sp.querySelector(".half.r .p");
-  const S = P.segments;
-  const scene = t => {
-    if (t < P.whole_until) return ["whole", "", "", ""];
-    if (t < S.original[1]) return ["split", "", "", ""];
-    if (t < S.pause8[1]) return ["pert", "What if the partner pauses?", "pause", "8 s pause"];
-    if (t < S["speed0.5"][1]) return ["pert", "What if it moves slower?", "slower", "0.5× speed"];
-    return ["pert", "What if it moves faster?", "faster", "1.5× speed"];
-  };
-  let last = "";
-  const set = () => {
-    const t = v.currentTime || 0, [ph, text, state, label] = scene(t);
-    const stop = state === "pause" && t >= P.paused[0] && t < P.paused[1];
-    const key = ph + state + stop;
-    if (key === last) return;
-    last = key; sp.dataset.phase = ph; q.textContent = text; rp.textContent = label;
-    if (state) sp.dataset.state = state; else delete sp.dataset.state;
-    if (stop) sp.dataset.stop = ""; else delete sp.dataset.stop;
-  };
-  const loop = () => { set(); requestAnimationFrame(loop); };
-  requestAnimationFrame(loop);
-})();
-</script>
-<script src="fermata_movie.js"></script>
 <script src="fermata_explain.js"></script>
 </html>

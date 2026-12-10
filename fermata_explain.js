@@ -2,7 +2,7 @@
 // Each card draws the height of the learned arm L over time in two small charts:
 //   train: the demo trajectory rises at the cue; the target window crosses the cue, and the remedy changes the rise inside it
 //          (hold: the rise becomes the held pose, mask: the rise gets no loss, gate: unchanged);
-//   test:  the partner R pauses for long; π0.5 (grey dashes) rises before the cue, the remedy (accent) waits for the cue.
+//   test:  the partner R pauses for long; the policy w/o Fermata (grey dashes) rises before the cue, the remedy (accent) waits.
 //          A dot runs along the remedy's curve, and the dotted path ahead of it is the chunk predicted at that moment.
 (function () {
   const cards = document.querySelectorAll(".fx-card");
@@ -68,13 +68,13 @@
     el("line", { x1: XA, y1: AX, x2: XB, y2: AX, stroke: C.line });
     el("line", { x1: XC, y1: 16, x2: XC, y2: AX, stroke: C.fg, "stroke-width": .9, "stroke-dasharray": "2.5 2.5" });
     txt(XC + 4, 40, "cue", C.fg, "start", 10);
-    // π0.5 rises before the cue, the remedy waits; both drawn up to the moving dot
+    // w/o Fermata the policy rises before the cue, the remedy waits; both drawn up to the moving dot
     const base = x => yUp(x, XE, EARLY), ours = x => yUp(x, XC + 3, LATE);
     o.push(`<g clip-path="url(#fxC-${kind})">`);
     path(poly(XA, XB, base), { stroke: C.base, "stroke-width": 1.6, "stroke-dasharray": "4 3" });
     path(poly(XA, XB, ours), { stroke: C.acc, "stroke-width": 2.4 });
     o.push("</g>");
-    if (px > XE + 4) txt(XE - 4, 64, "π0.5", C.muted, "end", 10);
+    if (px > XE + EARLY) txt(XE + EARLY + 4, HI + 15, "w/o Fermata", C.muted, "start", 10);   // as in the paper figure (2026-12-10)
     txt(XA, LO - 8, kind === "hold" ? "+ hold" : kind === "mask" ? "+ mask" : "+ gate", C.acc, "start", 10.5, 600);
     // the chunk predicted at the dot, shown while R pauses
     const inWait = u > 0 && px >= XP && px < XC + 3;
