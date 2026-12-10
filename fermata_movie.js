@@ -20,7 +20,7 @@
     "Leaked departure": { anim: "leak",
       cap: "Each training target is the next chunk of demonstrated actions. Near the end of a wait, that chunk {{already contains the lift}}." },
     "Partner pause": { tl: "pause",
-      cap: "So π0.5 learns when to lift from its own pose, not from R. When R pauses for 8 s, {{it lifts anyway and the pot tilts}}.",
+      cap: "When R pauses for 8 s, π0.5 {{lifts anyway and the pot tilts}}.",
       badges: [[10.8, 18.0, "R paused", "r"], [15.1, 99, "L lifts early", "red"], [17.1, 99, "pot tilts", "red"]] },
     "Held-pose targets": { anim: "held",
       cap: "Fermata replaces the lift inside these targets with the held pose, so [[the target during a wait is to stay]]." },
@@ -58,7 +58,7 @@
   const pal = () => ({ acc: css("--accent"), base: css("--base"), fg: css("--fg"), muted: css("--muted"), red: "#dc2626", soft: css("--fm-soft"), rbar: css("--fm-r"), track: css("--fm-track") });
   function chip(y, letter, fill) {
     el("rect", { x: 40, y, width: 24, height: 24, rx: 6, fill });
-    el("text", { x: 52, y: y + 16.5, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#fff" }, letter);
+    el("text", { x: 52, y: y + 16.5, "text-anchor": "middle", "font-size": 13, "font-weight": 400, fill: "#fff" }, letter);
   }
   function phase(X, y, a, b, ph, fill, label, tc) {
     if (b <= a) return;
@@ -67,7 +67,7 @@
     el("rect", { x: x0 + 1, y, width: x1 - x0 - 2, height: RH, rx: 6, fill, opacity: .32 });
     const e = Math.min(b, ph);
     if (e > a) el("rect", { x: x0 + 1, y, width: Math.max(0, X(e) - x0 - 2), height: RH, rx: 6, fill });
-    if (label && x1 - x0 > label.length * 7 + 16) el("text", { x: (x0 + x1) / 2, y: y + 16.5, "text-anchor": "middle", "font-size": 12, "font-weight": 600, fill: tc || "#fff", opacity: ph > a ? 1 : .5 }, label);
+    if (label && x1 - x0 > label.length * 7 + 16) el("text", { x: (x0 + x1) / 2, y: y + 16.5, "text-anchor": "middle", "font-size": 12, "font-weight": 400, fill: tc || "#fff", opacity: ph > a ? 1 : .5 }, label);
   }
   function chunkBlock(X, C, a, b, style) {
     const x0 = X(a), x1 = X(b), w = x1 - x0 - 2;
@@ -78,14 +78,14 @@
     if (style !== "drop" && w > 40) for (let i = 1; i < 8; i++) { const x = x0 + 1 + w * i / 8; el("line", { x1: x, y1: YC + 6, x2: x, y2: YC + CHH - 6, stroke: "#fff", "stroke-opacity": .5, "stroke-width": 1 }); }
   }
   function laneNote(text, color) {
-    el("text", { x: GX0, y: YC + CHH + 19, "font-size": 12.5, "font-weight": 600, fill: color }, text);
+    el("text", { x: GX0, y: YC + CHH + 19, "font-size": 12.5, "font-weight": 400, fill: color }, text);
   }
   function drawTimeline(tl, ph, lane) {
     const C = pal();
     const [A, B] = tl.axis, X = u => GX0 + (clamp(u, A, B) - A) / (B - A) * (GX1 - GX0);
     out = [`<defs><pattern id="fmHatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="${C.track}"/><rect width="2.6" height="7" fill="${C.base}" opacity=".55"/></pattern></defs>`];
     chip(YL, "L", C.acc); chip(YR, "R", C.rbar);
-    el("text", { x: 64, y: YC + 17.5, "text-anchor": "end", "font-size": 12, "font-weight": 600, fill: C.muted }, "chunk");
+    el("text", { x: 64, y: YC + 17.5, "text-anchor": "end", "font-size": 12, "font-weight": 400, fill: C.muted }, "chunk");
     phase(X, YL, A, tl.hold, ph, C.track, "reach", C.muted);
     phase(X, YL, tl.hold, tl.lift, ph, C.soft, "hold", C.acc);
     phase(X, YL, tl.lift, B, ph, tl.err ? C.red : C.acc, tl.err ? "lifts early" : "lift");
@@ -100,7 +100,7 @@
     const xc = X(tl.cue);
     el("line", { x1: xc, y1: 15, x2: xc, y2: YC + CHH + 3, stroke: C.fg, "stroke-width": 1.3, "stroke-dasharray": "3 3" });
     el("circle", { cx: xc, cy: 15, r: 4, fill: C.fg });
-    el("text", { x: xc, y: 9, "text-anchor": "middle", "font-size": 12, "font-weight": 650, fill: C.fg }, "R grasps");
+    el("text", { x: xc, y: 9, "text-anchor": "middle", "font-size": 12, "font-weight": 400, fill: C.fg }, "R grasps");
     if (ph > A && ph < B) {
       const xp = X(ph);
       el("line", { x1: xp, y1: YL - 4, x2: xp, y2: YC + CHH + 3, stroke: C.fg, "stroke-width": 2 });
