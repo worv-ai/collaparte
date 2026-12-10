@@ -363,6 +363,18 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
 .mchart.play .mbar{animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
 .mchart.play .mbar span{animation:fadein .4s ease .6s both}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Benchmark reel (2026-12-10) */
+.reel{margin:1.75rem 0 2.25rem}
+.reel-cats{display:grid;grid-template-columns:repeat(5,1fr);column-gap:6px;margin-bottom:8px}
+.reel-cats span{text-align:center;font:600 .86rem/1.2 var(--display);color:var(--fg);padding-bottom:6px;border-bottom:2px solid var(--line)}
+.reel video{display:block;width:100%;height:auto;border-radius:var(--r-m,8px);background:#fff}
+@media (max-width:700px){.reel-cats span{font-size:.62rem}}
+.reel-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:12px;color:var(--muted);font-size:.9rem}
+.reel-legend .k{display:inline-flex;align-items:center;gap:7px}
+.reel-legend .sw{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;font:600 .78rem/1 var(--display);font-style:normal;color:#fff}
+.reel-legend .sw.l{background:#197A8A}.reel-legend .sw.r{background:#6B7280}
+.reel-legend .sw.p{background:#fff;border:4px solid #2F6DB5;border-radius:4px}
 </style>
 
 <div class="site-top"><div class="site-top-in">
@@ -376,8 +388,8 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
 <nav class="rail" aria-label="Sections">
   <ul>
     <li><a class="lk" href="#overview">Overview</a></li>
-    <li><a class="lk" href="#results">Results</a></li>
     <li><a class="lk" href="#bench">Benchmark</a></li>
+    <li><a class="lk" href="#results">Results</a></li>
     <li><a class="lk" href="#method">Method</a></li>
     <li><a class="lk" href="#real">Real World</a></li>
     <li><a class="lk" href="#bibtex">BibTeX</a></li>
@@ -437,6 +449,28 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
   </div>
 </div></section>
 
+<section id="bench"><div class="wrap">
+  <div class="sec-head">
+    <h2>10 bimanual tasks, 5 partner timings</h2>
+    <p class="claim">The learned policy runs the left arm (L), and a partner that replays its recorded motion runs the right arm (R). At test time the partner pauses before its cue or changes speed, and nothing else changes.</p>
+  </div>
+  <figure class="reel">
+    <div class="reel-cats" aria-hidden="true"><span style="grid-column:1">Joint lifting</span><span style="grid-column:2 / 4">Handover</span><span style="grid-column:4">Division of labor</span><span style="grid-column:5">Support</span></div>
+    <video autoplay muted loop playsinline preload="auto" src="assets/video/benchmark_reel.mp4" poster="assets/video/benchmark_reel.jpg" aria-label="The ten CollaParte tasks played at once. In each, the partner arm on the right pauses for 8 seconds, and the learned left arm waits."></video>
+    <div class="reel-legend"><span class="k"><i class="sw l">L</i>learned policy (ego)</span><span class="k"><i class="sw r">R</i>replayed partner</span><span class="k"><i class="sw p"></i>partner paused for 8 s</span></div>
+  </figure>
+  <div class="two bench-top">
+    <figure class="figs"><div class="plate"><img src="assets/partner_conditions.png" alt="Test partner conditions. The partner follows the demonstrated timing, pauses before its cue, or moves at 0.5 or 1.5 times speed, and the ego waits for the cue before lifting."></div></figure>
+    <dl class="bdef">
+      <div><dt>Ego</dt><dd>Sees the head camera, its wrist camera, and its own joints. It never sees the partner's state or plan.</dd></div>
+      <div><dt>Partner</dt><dd>Pauses 1–2 s or 8–16 s before its cue, or moves at 0.5× or 1.5× speed, regardless of the ego.</dd></div>
+      <div><dt>Training</dt><dd>52 demonstrations per task, all with the original partner timing.</dd></div>
+      <div><dt>Evaluation</dt><dd>50 test scenes per task and 2,000 episodes per policy. Success requires contact checks that confirm both arms took part.</dd></div>
+    </dl>
+  </div>
+  <figure class="wide figs" style="margin-top:28px"><div class="plate"><img src="assets/tasks.png" alt="The ten CollaParte tasks grouped by joint lifting, handover, division of labor, and support."></div></figure>
+</div></section>
+
 <section id="results"><div class="wrap">
   <div class="sec-head">
     <h2><span class="fermata" tabindex="0" aria-label="Fermata"><span aria-hidden="true"><span class="F"><span class="arc"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M4 23 C 18 0, 82 0, 96 23" vector-effect="non-scaling-stroke"/></svg><b></b></span><i class="stem"></i><i class="top"></i><i class="mid"></i></span>ermata</span></span> on four policies</h2>
@@ -485,22 +519,6 @@ header .wordmark{animation-delay:.06s}header h1{animation-delay:.12s}header .tea
   </details>
 </div></section>
 
-<section id="bench"><div class="wrap">
-  <div class="sec-head">
-    <h2>10 bimanual tasks, 5 partner timings</h2>
-    <p class="claim">The ego policy runs the left arm, and a scripted partner runs the right. Only the partner's timing changes.</p>
-  </div>
-  <div class="two bench-top">
-    <figure class="figs"><div class="plate"><img src="assets/partner_conditions.png" alt="Test partner conditions. The partner follows the demonstrated timing, pauses before its cue, or moves at 0.5 or 1.5 times speed, and the ego waits for the cue before lifting."></div></figure>
-    <dl class="bdef">
-      <div><dt>Ego</dt><dd>Sees the head camera, its wrist camera, and its own joints. It never sees the partner's state or plan.</dd></div>
-      <div><dt>Partner</dt><dd>Pauses 1–2 s or 8–16 s before its cue, or moves at 0.5× or 1.5× speed, regardless of the ego.</dd></div>
-      <div><dt>Training</dt><dd>52 demonstrations per task, all with the original partner timing.</dd></div>
-      <div><dt>Evaluation</dt><dd>50 test scenes per task and 2,000 episodes per policy. Success requires contact checks that confirm both arms took part.</dd></div>
-    </dl>
-  </div>
-  <figure class="wide figs" style="margin-top:28px"><div class="plate"><img src="assets/tasks.png" alt="The ten CollaParte tasks grouped by joint lifting, handover, division of labor, and support."></div></figure>
-</div></section>
 
 <section id="method"><div class="wrap">
   <div class="sec-head"><h2><span class="fermata" tabindex="0" aria-label="Fermata"><span aria-hidden="true"><span class="F"><span class="arc"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M4 23 C 18 0, 82 0, 96 23" vector-effect="non-scaling-stroke"/></svg><b></b></span><i class="stem"></i><i class="top"></i><i class="mid"></i></span>ermata</span></span> keeps the departure out of the wait</h2></div>
