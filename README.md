@@ -3,13 +3,13 @@
 <p align="center"><b>Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners</b></p>
 
 <p align="center">
-Hyeongmin Lee<sup>1*</sup>, Seonghu Jeon<sup>2,4*</sup>, Sunghwan Hong<sup>3</sup>, Jaeyoon Jung<sup>4</sup>, Suhwan Choi<sup>5</sup>,
-Jin Hyeon Kim<sup>2,4</sup>, Seungryong Kim<sup>2†</sup>, Yunsung Lee<sup>4†</sup>
+Hyeongmin Lee<sup>2*†</sup>, Seonghu Jeon<sup>1,3*</sup>, Sunghwan Hong<sup>4</sup>, Jaeyoon Jung<sup>1</sup>, Suhwan Choi<sup>5</sup>,
+Jin Hyeon Kim<sup>1,3</sup>, Seungryong Kim<sup>3†</sup>, Yunsung Lee<sup>1†</sup>
 </p>
 
 <p align="center">
-<sup>1</sup>Seoul National University of Science and Technology &nbsp; <sup>2</sup>KAIST &nbsp; <sup>3</sup>ETH Zurich &nbsp;
-<sup>4</sup>Maum.ai &nbsp; <sup>5</sup>Seoul National University<br>
+<sup>1</sup>Maum.ai &nbsp; <sup>2</sup>Seoul National University of Science and Technology &nbsp; <sup>3</sup>KAIST &nbsp;
+<sup>4</sup>ETH Zurich &nbsp; <sup>5</sup>Seoul National University<br>
 <sub>* equal contribution &nbsp; † co-corresponding authors</sub>
 </p>
 
