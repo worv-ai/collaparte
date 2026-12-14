@@ -1,0 +1,10 @@
+{
+ "_doc": "physics engine per source corpus / recipe: only what recorded data proves is corrected; everything else is stock",
+ "corpora": {
+  "native7-base": "corrected",
+  "native7-engine-repair-v1": "corrected"
+ },
+ "recipes": {
+  "60532c0ca3d32338497371476b1c4ec598c094ce0b123b60081cb7572f1fd1b5": "corrected"
+ }
+}

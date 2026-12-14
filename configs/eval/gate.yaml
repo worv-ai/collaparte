@@ -1,0 +1,7 @@
+# Fermata-gate: pi0.5 (or any chunk policy) at fixed K32 wrapped by the binary wait gate; pass the trained gate with --gate selected.pt.
+# p(wait) every 4th control step; 2 consecutive p>0.5 hold the last command if the last 3 control steps of measured and commanded LEFT7
+# vary <= 0.01; 2 consecutive p<0.5 release and force a fresh policy query.
+execution: {enabled: true, chunk_exec: gate, fixed_execute_steps: 32, gate_every: 4, gate_confirmations: 2, gate_range: 0.01}
+clock: robotwin-source-clock-v1       # 15 physics ticks per action, 250 Hz
+lift_level_profile: configs/eval/lift_level_profile.json   # lift_pot, grab_roller only
+gjk_triangle_threshold: 1.4210854715202004e-14             # 2**-46, corrected PhysX build (see fermata/sim/physics.py)

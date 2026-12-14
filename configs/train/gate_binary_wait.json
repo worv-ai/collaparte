@@ -1,0 +1,11 @@
+{
+  "manifest": "REQUIRED",
+  "history": 4,
+  "epochs": 5,
+  "batch_size": 256,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "seed": 42,
+  "workers": 8,
+  "wsd_decay_fraction": 0.2
+}
